@@ -3,1444 +3,742 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HOLLOU — Production Widget &amp; Design Evolutions</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+  <title>HOLLOU — Real Widget Skin &amp; Layout Lab</title>
+  <script>
+    // Parse query params early so <meta property="og:type"> and fetch stubs are ready BEFORE ai-buyer-agent.js executes
+    (function () {
+      var p = new URLSearchParams(location.search);
+      window.__DEMO_PARAMS = {
+        branch: p.get("branch") === "dev" ? "dev" : "pool",
+        store: p.get("store") || "decortel",
+        layout: p.get("layout") || "compact",
+        footer: p.get("footer") === "paid" ? "paid" : "free",
+        callbar: p.get("callbar") === "paused" ? "paused" : "normal",
+        skin: p.get("skin") || "skin-prod",
+        bg: p.get("bg") === "dark" ? "dark" : "light"
+      };
+      if (window.__DEMO_PARAMS.layout === "compact") {
+        var meta = document.createElement("meta");
+        meta.setAttribute("property", "og:type");
+        meta.setAttribute("content", "product");
+        document.head.appendChild(meta);
+      }
+    })();
+  </script>
   <style>
+    /* System fonts only — zero external font requests */
     :root {
-      --quynt-brand: #C9460E;
-      --quynt-brand-dark: #9A3609;
-      --quynt-brand-text: #9A3609;
-      --quynt-on-brand: #FFFFFF;
-      --quynt-brand-scrim: rgba(0, 0, 0, 0.28);
-      --quynt-bg: #EFF1EC;
-      --quynt-surface: #FFFFFF;
-      --quynt-border: #C9CFC2;
-      --quynt-ink: #12140F;
-      --quynt-muted: #3D4438;
-
-      --field: #0D1A15;
-      --field-2: #152420;
-      --field-3: #1E2F29;
-      --field-ink: #E9EDE6;
-      --field-soft: #ADBCB1;
-      --field-rule: #2C3F38;
-
-      --amber: #D1490F;
-      --amber-lit: #F2703A;
-      --signal: #4A7A3C;
-      --signal-lit: #7FB56C;
-
-      --font-display: 'Archivo', -apple-system, 'Segoe UI', sans-serif;
-      --font-human: 'Newsreader', Georgia, serif;
-      --font-data: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+      --demo-bar-bg: #0D1A15;
+      --demo-bar-border: #2C3F38;
+      --demo-ink: #E9EDE6;
+      --demo-soft: #ADBCB1;
+      --demo-amber: #F2703A;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: var(--font-display);
-      background: #E2E5DD;
-      color: var(--quynt-ink);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #EFF1EC;
+      color: #12140F;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
       -webkit-font-smoothing: antialiased;
     }
+    body.bg-dark {
+      background: #0B120F;
+      color: #E9EDE6;
+    }
 
-    /* ── Top Demo Bar ── */
-    .toolbar {
+    /* ── Top Demo Control Bar ── */
+    .demo-bar {
       position: sticky;
       top: 0;
-      z-index: 60;
-      background: var(--field);
-      color: var(--field-ink);
-      border-bottom: 1px solid var(--field-rule);
-      padding: 10px 20px;
+      z-index: 9000;
+      background: var(--demo-bar-bg);
+      color: var(--demo-ink);
+      border-bottom: 1px solid var(--demo-bar-border);
+      padding: 10px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-    }
-
-    .brand-mark { display: flex; align-items: center; gap: 10px; }
-    .brand-mark svg { width: 22px; height: 22px; }
-    .brand-title { font-weight: 800; font-size: 14px; letter-spacing: 0.08em; }
-    .brand-sub {
-      font-family: var(--font-data);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--amber-lit);
-      border-left: 1px solid var(--field-rule);
-      padding-left: 10px;
-    }
-
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab-btn {
-      font-family: var(--font-display);
       font-size: 12px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--field-rule);
-      background: var(--field-2);
-      color: var(--field-soft);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
-    .tab-btn:hover { color: #fff; border-color: rgba(255,255,255,0.28); }
-    .tab-btn.active {
-      background: var(--quynt-brand);
-      border-color: var(--amber-lit);
-      color: #fff;
-    }
-    .tab-num { font-family: var(--font-data); font-size: 10px; opacity: 0.8; }
-
-    .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .ctrl-group {
-      display: inline-flex;
-      border: 1px solid var(--field-rule);
-      border-radius: 6px;
-      overflow: hidden;
-      background: var(--field-2);
-    }
-    .ctrl-btn {
-      font-family: var(--font-data);
-      font-size: 10.5px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 6px 10px;
-      border: none;
-      background: transparent;
-      color: var(--field-soft);
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .ctrl-btn + .ctrl-btn { border-left: 1px solid var(--field-rule); }
-    .ctrl-btn:hover { color: #fff; }
-    .ctrl-btn.on {
-      color: #fff;
-      background: rgba(201, 70, 14, 0.38);
-    }
-
-    /* ── Main Layout ── */
-    .stage {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      min-height: calc(100vh - 54px);
-    }
-    @media (max-width: 960px) {
-      .stage { grid-template-columns: 1fr; }
-      .sidebar { border-right: none !important; border-bottom: 1px solid var(--quynt-border); }
-    }
-
-    .sidebar {
-      background: #EAECE6;
-      border-right: 1px solid var(--quynt-border);
-      padding: 20px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .spec-label {
-      font-family: var(--font-data);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #4A5145;
-      margin-bottom: 8px;
+    .demo-brand {
       display: flex;
       align-items: center;
       gap: 8px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
     }
-    .spec-label::before {
-      content: "";
-      width: 14px;
-      height: 1px;
-      background: var(--quynt-brand);
+    .demo-brand span.tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: var(--demo-amber);
+      border-left: 1px solid var(--demo-bar-border);
+      padding-left: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
     }
 
-    .design-brief h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .design-brief p { font-size: 12.5px; line-height: 1.5; color: var(--quynt-muted); }
-
-    .scenario-list { display: flex; flex-direction: column; gap: 7px; }
-    .scenario-btn {
-      text-align: left;
-      padding: 9px 11px;
-      border-radius: 7px;
-      border: 1px solid var(--quynt-border);
-      background: #F6F7F4;
-      color: var(--quynt-ink);
-      cursor: pointer;
-      transition: 0.14s;
-    }
-    .scenario-btn:hover { border-color: var(--quynt-brand); }
-    .scenario-btn.active {
-      border-color: var(--quynt-brand);
-      background: #FFF6F1;
-      box-shadow: 0 2px 8px rgba(201, 70, 14, 0.1);
-    }
-    .scenario-btn strong { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 2px; }
-    .scenario-btn span { font-size: 11px; color: var(--quynt-muted); }
-
-    .highlights {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .demo-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+    .demo-tab {
+      border: 1px solid var(--demo-bar-border);
+      background: #152420;
+      color: var(--demo-soft);
+      padding: 6px 11px;
+      border-radius: 6px;
       font-size: 12px;
-      color: var(--quynt-muted);
+      font-weight: 600;
+      cursor: pointer;
     }
-    .highlights li { display: flex; align-items: flex-start; gap: 7px; line-height: 1.4; }
-    .highlights li::before {
-      content: "→";
-      color: var(--quynt-brand-text);
-      font-family: var(--font-data);
-      font-weight: 700;
+    .demo-tab:hover { color: #fff; }
+    .demo-tab.active {
+      background: #C9460E;
+      border-color: #F2703A;
+      color: #fff;
     }
 
-    /* ── Presentation Canvas ── */
-    .canvas {
-      padding: 20px;
+    .demo-controls {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      background-image: radial-gradient(#C4C9BC 1px, transparent 1px);
-      background-size: 18px 18px;
-      background-color: #DCE0D6;
+      gap: 8px;
     }
-
-    /* ── Browser / Device Frame ── */
-    .device-frame {
-      position: relative;
-      width: 100%;
-      max-width: 1060px;
-      height: calc(100vh - 96px);
-      min-height: 620px;
-      max-height: 760px;
-      border-radius: 14px;
-      border: 1px solid #B8BEB0;
-      background: #F7F8F5;
-      color: #12140F;
-      box-shadow: 0 26px 70px rgba(13, 26, 21, 0.18);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Dark Store Theme */
-    .device-frame.store-dark {
-      background: #0D1411;
+    .demo-select {
+      background: #152420;
       color: #E9EDE6;
-      border-color: #25332C;
-      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.48);
-    }
-
-    /* Mobile Device Frame */
-    .device-frame.mobile {
-      max-width: 390px;
-      height: min(740px, calc(100vh - 96px));
-      min-height: 580px;
-      border-radius: 36px;
-      border: 10px solid #1A1E1B;
-      box-shadow: 0 30px 80px rgba(13, 26, 21, 0.32);
-    }
-    .device-frame.mobile.store-dark {
-      border-color: #1A1E1B;
-    }
-
-    /* Browser Chrome (Desktop) vs Phone Notch (Mobile) */
-    .browser-bar {
-      height: 36px;
-      background: #E8EBE4;
-      border-bottom: 1px solid #D1D6C9;
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-    .store-dark .browser-bar {
-      background: #141E19;
-      border-bottom-color: #24332C;
-    }
-    .dots { display: flex; gap: 6px; }
-    .dots i { width: 9px; height: 9px; border-radius: 50%; background: #C2C8B8; display: block; }
-    .store-dark .dots i { background: #2D3E36; }
-    .url-pill {
-      flex: 1;
-      max-width: 380px;
-      background: #FFFFFF;
-      border: 1px solid #D1D6C9;
+      border: 1px solid var(--demo-bar-border);
       border-radius: 5px;
-      padding: 3px 10px;
-      font-family: var(--font-data);
-      font-size: 10.5px;
-      color: #4A5145;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .store-dark .url-pill {
-      background: #0B120F;
-      border-color: #26362F;
-      color: #97A699;
+    .demo-btn {
+      background: #152420;
+      color: var(--demo-ink);
+      border: 1px solid var(--demo-bar-border);
+      border-radius: 5px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
-
-    .mobile-notch {
-      display: none;
-      height: 28px;
-      background: inherit;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      border-bottom: 1px solid rgba(128, 128, 128, 0.12);
-    }
-    .mobile-notch::after {
-      content: "";
-      width: 90px;
-      height: 14px;
-      border-radius: 999px;
-      background: #1A1E1B;
-    }
-    .device-frame.mobile .browser-bar { display: none; }
-    .device-frame.mobile .mobile-notch { display: flex; }
-
-    /* Realistic Storefront Backdrop inside Frame */
-    .store-viewport {
-      position: relative;
-      flex: 1;
-      overflow: hidden;
-      padding: 26px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-    .device-frame.mobile .store-viewport {
-      padding: 16px;
+    .demo-btn:hover, .demo-btn.on {
+      border-color: var(--demo-amber);
+      background: rgba(201, 70, 14, 0.25);
+      color: #fff;
     }
 
-    /* Warm ambient glow for glassmorphism depth */
-    .store-viewport::before {
-      content: "";
-      position: absolute;
-      width: 420px;
-      height: 420px;
-      right: -30px;
-      bottom: -40px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(242, 112, 58, 0.36) 0%, rgba(201, 70, 14, 0.14) 50%, transparent 74%);
-      pointer-events: none;
-      filter: blur(22px);
+    /* ── Simulated Merchant Storefront ── */
+    .store-page {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 24px 120px;
     }
-
     .store-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #DCE0D5;
-      position: relative;
-      z-index: 1;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+      margin-bottom: 26px;
     }
-    .store-dark .store-nav { border-bottom-color: #24332C; }
-    .store-logo { font-weight: 800; letter-spacing: 0.05em; font-size: 14px; }
-    .store-links {
-      display: flex;
-      gap: 18px;
-      font-family: var(--font-data);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.72;
-    }
-    .device-frame.mobile .store-links span:not(:last-child) { display: none; }
+    .store-name { font-size: 18px; font-weight: 800; letter-spacing: 0.04em; }
+    .store-meta { font-size: 12px; opacity: 0.72; }
 
-    .store-hero {
-      max-width: 500px;
-      position: relative;
-      z-index: 1;
+    .store-banner {
+      border-radius: 14px;
+      padding: 26px;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, rgba(201, 70, 14, 0.12), rgba(13, 26, 21, 0.08));
+      border: 1px solid rgba(128, 128, 128, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
     }
-    .store-hero .kicker {
-      font-family: var(--font-data);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--quynt-brand-text);
-      margin-bottom: 8px;
+    body.bg-dark .store-banner {
+      background: linear-gradient(135deg, rgba(201, 70, 14, 0.22), rgba(21, 36, 32, 0.8));
     }
-    .store-dark .store-hero .kicker { color: var(--amber-lit); }
-    .store-hero h3 {
-      font-family: var(--font-human);
-      font-size: 28px;
-      font-weight: 400;
-      line-height: 1.15;
-      margin-bottom: 8px;
-    }
-    .store-hero p { font-size: 13px; opacity: 0.72; line-height: 1.5; }
+    .store-banner h1 { margin: 0 0 6px; font-size: 24px; }
+    .store-banner p { margin: 0; font-size: 14px; opacity: 0.8; max-width: 58ch; line-height: 1.5; }
 
     .store-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      max-width: 560px;
-      position: relative;
-      z-index: 1;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
     }
-    .device-frame.mobile .store-grid { grid-template-columns: 1fr; }
-    .store-item {
+    .store-card {
       border-radius: 10px;
-      padding: 12px;
-      background: #FFFFFF;
-      border: 1px solid #DCE0D5;
-    }
-    .store-dark .store-item { background: #141F1A; border-color: #24332C; }
-    .store-item-img {
-      height: 54px;
-      border-radius: 6px;
-      background: linear-gradient(135deg, #EFF1EC, #DFE3D8);
-      margin-bottom: 10px;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-data);
-      font-size: 10px;
-      color: #4A5145;
-    }
-    .store-dark .store-item-img {
-      background: linear-gradient(135deg, #1A2822, #111B17);
-      color: #97A699;
-    }
-    .store-item strong { display: block; font-size: 12px; margin-bottom: 2px; }
-    .store-item span { font-family: var(--font-data); font-size: 11px; color: var(--quynt-brand-text); }
-    .store-dark .store-item span { color: var(--amber-lit); }
-
-    /* ════════════════════════════════════════════════════════════════════
-       PRODUCTION WIDGET SHELL (Positioned cleanly inside Device Frame)
-       ════════════════════════════════════════════════════════════════════ */
-    .widget-anchor {
-      position: absolute;
-      right: 20px;
-      bottom: 18px;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-      width: 396px;
-      max-height: calc(100% - 32px);
-    }
-    .device-frame.mobile .widget-anchor {
-      inset: 0;
-      width: 100%;
-      max-height: 100%;
-      padding: 8px 0 0;
-      justify-content: flex-end;
-      background: rgba(13, 26, 21, 0.32);
-    }
-
-    .quynt-container {
-      width: 100%;
-      height: min(560px, calc(100% - 52px));
-      flex: 1;
-      min-height: 440px;
-      background: var(--quynt-bg);
-      color: var(--quynt-ink);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 22px 54px -10px rgba(15, 18, 16, 0.42), 0 4px 16px rgba(15, 18, 16, 0.16);
-      transition: all 0.22s ease;
-    }
-    .device-frame.mobile .quynt-container {
-      height: 100%;
-      max-height: 100%;
-      border-radius: 20px 20px 0 0;
-      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
-    }
-    .device-frame.mobile .quynt-trigger { display: none; }
-    .device-frame.mobile.closed .quynt-anchor-bg { background: transparent; }
-    .device-frame.mobile.closed .widget-anchor { background: transparent; pointer-events: none; padding: 14px; }
-    .device-frame.mobile.closed .quynt-trigger { display: inline-flex; pointer-events: auto; }
-
-    /* Prod Header */
-    .quynt-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 12px 15px;
-      background: var(--quynt-brand);
-      color: var(--quynt-on-brand);
-      flex-shrink: 0;
-    }
-    .quynt-header__brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .quynt-header__mark {
-      width: 28px;
-      height: 28px;
-      flex: none;
-      background: #FFFFFF;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 1px 3px rgba(15, 18, 16, 0.3);
-    }
-    .quynt-header__mark svg { width: 17px; height: 17px; }
-    .quynt-header__merchant { font-size: 13.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .quynt-header__sub { font-size: 11px; opacity: 0.9; line-height: 1.2; }
-    .quynt-header__controls { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .quynt-hbtn {
-      border: none;
-      border-radius: 6px;
-      padding: 5px 8px;
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--quynt-on-brand);
-      background: rgba(255, 255, 255, 0.16);
-      transition: background 0.15s;
-    }
-    .quynt-hbtn:hover { background: rgba(255, 255, 255, 0.26); }
-    .quynt-hbtn--cart, .quynt-hbtn--new { background: var(--quynt-brand-scrim); }
-
-    /* Handoff Bar */
-    .quynt-handoff-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      padding: 7px 15px;
-      background: #E6E9E1;
-      border-bottom: 1px solid #C9CFC2;
-      font-size: 11.5px;
-      flex-shrink: 0;
-    }
-
-    /* Prod Chat Body */
-    .quynt-chat {
-      flex: 1;
-      overflow-y: auto;
       padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      background: var(--quynt-bg);
-    }
-    .quynt-msg { display: flex; flex-direction: column; gap: 8px; max-width: 93%; }
-    .quynt-msg--user { align-self: flex-end; align-items: flex-end; }
-    .quynt-msg--bot { align-self: flex-start; width: 100%; }
-    .quynt-bubble { padding: 10px 13px; border-radius: 12px; font-size: 13px; line-height: 1.48; }
-    .quynt-msg--bot .quynt-bubble {
       background: #FFFFFF;
       border: 1px solid #DCE0D5;
-      color: var(--quynt-ink);
-      border-bottom-left-radius: 4px;
+      color: #12140F;
     }
-    .quynt-msg--user .quynt-bubble {
-      background: var(--quynt-brand);
-      color: var(--quynt-on-brand);
-      border-bottom-right-radius: 4px;
+    body.bg-dark .store-card {
+      background: #141F1A;
+      border-color: #25332C;
+      color: #E9EDE6;
     }
-
-    /* Prod Product Cards */
-    .quynt-cards { display: flex; flex-direction: column; gap: 8px; }
-    .quynt-card {
-      background: #FFFFFF;
-      border: 1px solid #DCE0D5;
-      border-radius: 10px;
-      padding: 10px 11px;
-      display: grid;
-      grid-template-columns: 48px 1fr;
-      gap: 10px;
-      align-items: start;
-    }
-    .quynt-card__img {
-      width: 48px;
-      height: 48px;
-      border-radius: 6px;
-      background: #EFF1EC;
-      border: 1px solid #DCE0D5;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-data);
-      font-size: 9px;
-      font-weight: 600;
-      color: #4A5145;
-      text-align: center;
-    }
-    .quynt-card__top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .quynt-card__title { font-size: 12.5px; font-weight: 700; line-height: 1.25; }
-    .quynt-card__price { font-family: var(--font-data); font-size: 12px; font-weight: 700; color: var(--quynt-brand-text); white-space: nowrap; }
-    .quynt-card__meta { font-size: 11px; color: var(--quynt-muted); margin: 3px 0 8px; line-height: 1.35; }
-    .quynt-card__actions { display: flex; flex-wrap: wrap; gap: 5px; }
-
-    .quynt-btn {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 9px;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: 0.14s;
-    }
-    .quynt-btn--primary { background: var(--quynt-brand); color: var(--quynt-on-brand); }
-    .quynt-btn--primary:hover { background: var(--quynt-brand-dark); }
-    .quynt-btn--ghost { background: #EFF1EC; border-color: #C9CFC2; color: var(--quynt-ink); }
-    .quynt-btn--wa { background: rgba(74, 122, 60, 0.1); border-color: rgba(74, 122, 60, 0.35); color: #2f5a22; }
-
-    .quynt-provenance {
-      display: none;
-      margin-top: 7px;
-      padding-top: 6px;
-      border-top: 1px solid #DCE0D5;
-      font-family: var(--font-data);
-      font-size: 9.5px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #4A5145;
-      align-items: center;
-      gap: 6px;
-    }
-    .quynt-provenance i { width: 6px; height: 6px; border-radius: 50%; background: var(--signal); display: inline-block; }
-
-    .quynt-suggestions { display: flex; flex-wrap: wrap; gap: 6px; }
-    .quynt-chip {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--quynt-brand-text);
-      background: transparent;
-      color: var(--quynt-brand-text);
-      cursor: pointer;
-    }
-    .quynt-chip:hover { background: rgba(201, 70, 14, 0.08); }
-
-    .quynt-lead {
-      background: #FFFFFF;
-      border: 1px solid var(--quynt-brand);
-      border-radius: 10px;
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .quynt-lead h4 { font-size: 12.5px; font-weight: 700; }
-    .quynt-lead input {
+    .store-card img {
       width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #C9CFC2;
+      height: 140px;
+      object-fit: cover;
       border-radius: 6px;
-      font-family: var(--font-display);
-      font-size: 12px;
-      background: #EFF1EC;
-      color: #12140F;
+      margin-bottom: 10px;
+      background: #E6E9E1;
     }
+    .store-card h3 { margin: 0 0 4px; font-size: 14px; }
+    .store-card .price { font-family: ui-monospace, monospace; font-size: 13px; font-weight: 700; color: #AD3C0C; }
+    body.bg-dark .store-card .price { color: #F2703A; }
 
-    .quynt-input-area {
-      padding: 10px 14px;
-      background: #FFFFFF;
-      border-top: 1px solid #DCE0D5;
-      flex-shrink: 0;
-    }
-    .quynt-composer { display: flex; gap: 7px; align-items: center; }
-    .quynt-input {
-      flex: 1;
-      padding: 8px 11px;
+    .audit-bar {
+      margin-top: 18px;
+      padding: 12px 16px;
       border-radius: 8px;
-      border: 1px solid #C9CFC2;
-      background: #EFF1EC;
-      color: #12140F;
-      font-family: var(--font-display);
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      background: rgba(128, 128, 128, 0.06);
       font-size: 12.5px;
-      outline: none;
+      line-height: 1.5;
     }
-    .quynt-input:focus { border-color: var(--quynt-brand); }
-    .quynt-send {
-      background: var(--quynt-brand);
-      color: var(--quynt-on-brand);
-      border: none;
-      border-radius: 8px;
-      padding: 8px 13px;
-      font-family: var(--font-display);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .quynt-send:hover { background: var(--quynt-brand-dark); }
-    .quynt-powered {
-      margin-top: 5px;
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-data);
-      font-size: 9px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #4A5145;
-      opacity: 0.72;
-    }
-
-    .quynt-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 15px;
-      border-radius: 999px;
-      border: none;
-      background: var(--quynt-brand);
-      color: var(--quynt-on-brand);
-      box-shadow: 0 12px 26px -8px rgba(15, 18, 16, 0.45);
-      font-family: var(--font-display);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
+    .audit-pass { color: #2f6b20; font-weight: 700; }
+    body.bg-dark .audit-pass { color: #7FB56C; }
+    .audit-warn { color: #AD3C0C; font-weight: 700; }
+    body.bg-dark .audit-warn { color: #F2703A; }
 
     /* ════════════════════════════════════════════════════════════════════
-       VARIATION 1: PROD + AMBER GLASS (Translucent Orange Glassmorphism)
+       MODIFIER SKINS ON TOP OF REAL PRODUCTION .quynt-* CLASSES
+       (Zero changes to ai-buyer-agent.js — skin-prod has 0 overrides)
        ════════════════════════════════════════════════════════════════════ */
-    .quynt-container.v-glass {
-      background: linear-gradient(155deg, rgba(255, 245, 238, 0.76) 0%, rgba(249, 226, 212, 0.66) 55%, rgba(201, 70, 14, 0.22) 100%);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid rgba(242, 112, 58, 0.55);
-      box-shadow: 0 24px 60px rgba(154, 54, 9, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-    }
-    .store-dark .quynt-container.v-glass {
-      background: linear-gradient(155deg, rgba(46, 20, 10, 0.78) 0%, rgba(28, 14, 9, 0.72) 60%, rgba(201, 70, 14, 0.3) 100%);
-      border-color: rgba(242, 112, 58, 0.5);
-      color: #FFF6F0;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(242, 112, 58, 0.28);
-    }
-    .v-glass .quynt-header {
-      background: linear-gradient(135deg, rgba(201, 70, 14, 0.9) 0%, rgba(242, 112, 58, 0.82) 100%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-    }
-    .v-glass .quynt-chat { background: transparent; }
-    .v-glass .quynt-msg--bot .quynt-bubble {
-      background: rgba(255, 255, 255, 0.76);
-      border-color: rgba(255, 255, 255, 0.85);
-    }
-    .store-dark .v-glass .quynt-msg--bot .quynt-bubble {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(242, 112, 58, 0.28);
-      color: #FFF6F0;
-    }
-    .v-glass .quynt-msg--user .quynt-bubble {
-      background: linear-gradient(135deg, #C9460E 0%, #F2703A 100%);
-    }
-    .v-glass .quynt-card {
-      background: rgba(255, 255, 255, 0.78);
-      border-color: rgba(242, 112, 58, 0.3);
-    }
-    .store-dark .v-glass .quynt-card {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(242, 112, 58, 0.32);
-      color: #FFF6F0;
-    }
-    .store-dark .v-glass .quynt-card__price { color: var(--amber-lit); }
-    .store-dark .v-glass .quynt-card__meta { color: rgba(255, 236, 224, 0.82); }
-    .store-dark .v-glass .quynt-card__img { background: rgba(242, 112, 58, 0.2); border-color: rgba(242, 112, 58, 0.35); color: #FFD6BF; }
-    .store-dark .v-glass .quynt-btn--ghost { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); color: #fff; }
-    .store-dark .v-glass .quynt-btn--wa { color: #9CE087; border-color: rgba(156, 224, 135, 0.4); }
-    .v-glass .quynt-chip { background: rgba(255, 255, 255, 0.7); }
-    .store-dark .v-glass .quynt-chip { background: rgba(242, 112, 58, 0.18); border-color: rgba(242, 112, 58, 0.48); color: #FFD6BF; }
-    .v-glass .quynt-input-area {
-      background: rgba(255, 245, 238, 0.66);
-      border-top-color: rgba(242, 112, 58, 0.28);
-    }
-    .store-dark .v-glass .quynt-input-area {
-      background: rgba(24, 12, 7, 0.7);
-      border-top-color: rgba(242, 112, 58, 0.3);
-    }
-    .v-glass .quynt-input { background: rgba(255, 255, 255, 0.85); color: #12140F; }
-    .store-dark .v-glass .quynt-input { background: rgba(255, 255, 255, 0.12); border-color: rgba(242, 112, 58, 0.38); color: #FFFFFF; }
-    .store-dark .v-glass .quynt-input::placeholder { color: rgba(255, 236, 224, 0.65); }
-    .store-dark .v-glass .quynt-powered { color: rgba(255, 236, 224, 0.7); }
-    .v-glass .quynt-lead { background: rgba(255, 255, 255, 0.82); }
-    .store-dark .v-glass .quynt-lead { background: rgba(28, 15, 10, 0.85); color: #FFF6F0; }
-    .store-dark .v-glass .quynt-lead input { background: rgba(255,255,255,0.1); border-color: rgba(242,112,58,0.38); color: #fff; }
 
-    /* ════════════════════════════════════════════════════════════════════
-       VARIATION 2: PROD + EDITORIAL SPRUCE
-       ════════════════════════════════════════════════════════════════════ */
-    .quynt-container.v-spruce {
-      border: 1px solid #C9CFC2;
-      border-top: 3px solid var(--amber);
+    /* ── Skin 01: Opt-in Dark Field (Derived with merchant --quynt-brand) ── */
+    body.skin-dark .quynt-overlay .quynt-container {
+      background: #0D1A15 !important;
+      color: #E9EDE6 !important;
+      border: 1px solid #2C3F38 !important;
     }
-    .v-spruce .quynt-header { background: var(--field); border-bottom: 1px solid var(--field-rule); }
-    .v-spruce .quynt-msg--user .quynt-bubble { background: var(--field); }
-    .v-spruce .quynt-provenance { display: flex; }
-
-    /* ════════════════════════════════════════════════════════════════════
-       VARIATION 3: PROD + DARK FIELD
-       ════════════════════════════════════════════════════════════════════ */
-    .quynt-container.v-dark {
-      background: var(--field);
-      color: var(--field-ink);
-      border: 1px solid var(--field-rule);
+    body.skin-dark .quynt-overlay .quynt-chat {
+      background: #0D1A15 !important;
     }
-    .v-dark .quynt-header { background: var(--field-2); border-bottom: 1px solid var(--field-rule); }
-    .v-dark .quynt-chat { background: var(--field); }
-    .v-dark .quynt-msg--bot .quynt-bubble { background: var(--field-2); border-color: var(--field-rule); color: var(--field-ink); }
-    .v-dark .quynt-card { background: var(--field-2); border-color: var(--field-rule); color: var(--field-ink); }
-    .v-dark .quynt-card__img { background: var(--field-3); border-color: var(--field-rule); color: var(--field-soft); }
-    .v-dark .quynt-card__price { color: var(--amber-lit); }
-    .v-dark .quynt-card__meta { color: var(--field-soft); }
-    .v-dark .quynt-btn--ghost { background: var(--field-3); border-color: var(--field-rule); color: var(--field-ink); }
-    .v-dark .quynt-btn--wa { color: var(--signal-lit); border-color: rgba(127, 181, 108, 0.35); }
-    .v-dark .quynt-chip { border-color: var(--amber-lit); color: var(--amber-lit); }
-    .v-dark .quynt-input-area { background: var(--field-2); border-top-color: var(--field-rule); }
-    .v-dark .quynt-input { background: var(--field); border-color: var(--field-rule); color: var(--field-ink); }
-    .v-dark .quynt-input::placeholder { color: var(--field-soft); }
-    .v-dark .quynt-powered { color: var(--field-soft); }
-    .v-dark .quynt-lead { background: var(--field-2); border-color: var(--amber-lit); color: var(--field-ink); }
-    .v-dark .quynt-lead input { background: var(--field); border-color: var(--field-rule); color: var(--field-ink); }
-    .v-dark .quynt-provenance { display: flex; color: var(--field-soft); border-top-color: var(--field-rule); }
-
-    /* ════════════════════════════════════════════════════════════════════
-       VARIATION 4: PROD + HANDOFF BAR
-       ════════════════════════════════════════════════════════════════════ */
-    .v-handoff .quynt-handoff-bar { display: flex; }
-    .v-handoff .quynt-provenance { display: flex; }
-
-    /* ════════════════════════════════════════════════════════════════════
-       VARIATION 5: PROD + SPRUCE GLASS (Smoked Frosted Spruce + Amber)
-       ════════════════════════════════════════════════════════════════════ */
-    .quynt-container.v-spruce-glass {
-      background: linear-gradient(155deg, rgba(13, 26, 21, 0.78) 0%, rgba(21, 36, 32, 0.72) 60%, rgba(30, 47, 41, 0.68) 100%);
-      backdrop-filter: blur(24px) saturate(155%);
-      -webkit-backdrop-filter: blur(24px) saturate(155%);
-      color: #E9EDE6;
-      border: 1px solid rgba(173, 188, 177, 0.28);
-      border-top: 2px solid rgba(242, 112, 58, 0.78);
-      box-shadow: 0 26px 64px rgba(6, 12, 10, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    body.skin-dark .quynt-overlay .quynt-msg-ai .quynt-msg-bubble,
+    body.skin-dark .quynt-overlay .quynt-product-card,
+    body.skin-dark .quynt-overlay .quynt-lead-card {
+      background: #152420 !important;
+      border-color: #2C3F38 !important;
+      color: #E9EDE6 !important;
     }
-    .v-spruce-glass .quynt-header {
-      background: rgba(13, 26, 21, 0.52);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(173, 188, 177, 0.18);
+    body.skin-dark .quynt-overlay .quynt-product-card__title,
+    body.skin-dark .quynt-overlay .quynt-product-card__price {
+      color: #E9EDE6 !important;
     }
-    .v-spruce-glass .quynt-chat { background: transparent; }
-    .v-spruce-glass .quynt-msg--bot .quynt-bubble {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-      border-color: rgba(173, 188, 177, 0.2);
-      color: #E9EDE6;
+    body.skin-dark .quynt-overlay .quynt-product-card__meta,
+    body.skin-dark .quynt-overlay .quynt-sources,
+    body.skin-dark .quynt-overlay .quynt-footer,
+    body.skin-dark .quynt-overlay .quynt-footer a {
+      color: #B7C4B9 !important;
     }
-    .v-spruce-glass .quynt-msg--user .quynt-bubble {
-      background: linear-gradient(135deg, rgba(201, 70, 14, 0.92) 0%, rgba(242, 112, 58, 0.88) 100%);
-      box-shadow: 0 6px 18px rgba(201, 70, 14, 0.28);
+    body.skin-dark .quynt-overlay .quynt-suggestion,
+    body.skin-dark .quynt-overlay .quynt-offer__chip {
+      background: #152420 !important;
+      border-color: #3D544B !important;
+      color: #E9EDE6 !important;
     }
-    .v-spruce-glass .quynt-card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
-      border-color: rgba(173, 188, 177, 0.22);
-      color: #E9EDE6;
+    body.skin-dark .quynt-overlay .quynt-input-area {
+      background: #152420 !important;
+      border-top-color: #2C3F38 !important;
     }
-    .v-spruce-glass .quynt-card__img {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(173, 188, 177, 0.22);
-      color: #ADBCB1;
+    body.skin-dark .quynt-overlay .quynt-input {
+      background: #0D1A15 !important;
+      border-color: #2C3F38 !important;
+      color: #E9EDE6 !important;
     }
-    .v-spruce-glass .quynt-card__price { color: var(--amber-lit); }
-    .v-spruce-glass .quynt-card__meta { color: #ADBCB1; }
-    .v-spruce-glass .quynt-btn--ghost {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(173, 188, 177, 0.25);
-      color: #E9EDE6;
+    body.skin-dark .quynt-overlay .quynt-input::placeholder {
+      color: #97A699 !important;
     }
-    .v-spruce-glass .quynt-btn--wa {
-      background: rgba(127, 181, 108, 0.14);
-      border-color: rgba(127, 181, 108, 0.35);
-      color: #9CE087;
-    }
-    .v-spruce-glass .quynt-chip {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(242, 112, 58, 0.45);
-      color: #FFD6BF;
-    }
-    .v-spruce-glass .quynt-chip:hover {
-      background: rgba(201, 70, 14, 0.35);
-      color: #fff;
-    }
-    .v-spruce-glass .quynt-input-area {
-      background: rgba(10, 20, 16, 0.56);
-      backdrop-filter: blur(14px);
-      border-top-color: rgba(173, 188, 177, 0.18);
-    }
-    .v-spruce-glass .quynt-input {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(173, 188, 177, 0.24);
-      color: #FFFFFF;
-    }
-    .v-spruce-glass .quynt-input::placeholder { color: #ADBCB1; }
-    .v-spruce-glass .quynt-powered { color: #ADBCB1; }
-    .v-spruce-glass .quynt-lead {
-      background: rgba(13, 26, 21, 0.84);
-      border-color: var(--amber-lit);
-      color: #E9EDE6;
-    }
-    .v-spruce-glass .quynt-lead input {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(173, 188, 177, 0.28);
-      color: #fff;
-    }
-    .v-spruce-glass .quynt-provenance {
-      display: flex;
-      color: #ADBCB1;
-      border-top-color: rgba(173, 188, 177, 0.18);
+    body.skin-dark .quynt-overlay .quynt-lead-card input {
+      background: #0D1A15 !important;
+      border-color: #2C3F38 !important;
+      color: #E9EDE6 !important;
     }
 
-    /* ════════════════════════════════════════════════════════════════════
-       VARIATION 6: PROD + CLEAR GLASS (Ultra-Transparent Crystal Glass)
-       ════════════════════════════════════════════════════════════════════ */
-    .quynt-container.v-clear-glass {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 100%);
-      backdrop-filter: blur(11px) saturate(140%);
-      -webkit-backdrop-filter: blur(11px) saturate(140%);
-      color: var(--quynt-ink);
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow:
-        0 24px 60px rgba(15, 18, 16, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+    /* ── Skin 02: Clear Glass (Scoped ONLY to desktop compact product-page card, 1 blur layer, >=85% solid text surfaces) ── */
+    @media (min-width: 641px) and (min-height: 401px) {
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-container {
+        background: rgba(255, 255, 255, 0.72) !important;
+        backdrop-filter: blur(12px) saturate(140%) !important;
+        -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      }
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-container {
+        background: rgba(13, 26, 21, 0.74) !important;
+        border-color: rgba(255, 255, 255, 0.24) !important;
+        color: #E9EDE6 !important;
+      }
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-chat {
+        background: transparent !important;
+      }
+      /* Text surfaces >= 85% solid for guaranteed >= 4.5:1 AA contrast */
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-msg-ai .quynt-msg-bubble,
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-product-card,
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-input-area,
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-lead-card {
+        background: rgba(255, 255, 255, 0.88) !important;
+        color: #12140F !important;
+      }
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-msg-ai .quynt-msg-bubble,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-input-area,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead-card {
+        background: rgba(18, 30, 25, 0.88) !important;
+        border-color: rgba(255, 255, 255, 0.2) !important;
+        color: #E9EDE6 !important;
+      }
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card__title,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card__price,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-footer,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-footer a {
+        color: #E9EDE6 !important;
+      }
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-suggestion {
+        background: rgba(18, 30, 25, 0.9) !important;
+        border-color: rgba(255, 255, 255, 0.35) !important;
+        color: #E9EDE6 !important;
+      }
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-input {
+        background: rgba(11, 18, 15, 0.92) !important;
+        color: #E9EDE6 !important;
+        border-color: rgba(255, 255, 255, 0.22) !important;
+      }
+      @media (prefers-reduced-transparency: reduce) {
+        body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-container {
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+          background: #EFF1EC !important;
+        }
+      }
     }
-    .store-dark .quynt-container.v-clear-glass {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(13, 26, 21, 0.22) 100%);
-      color: #F4F7F2;
-      border-color: rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.48),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+    /* ── Skin 03: Merchant Warmth (Solid surfaces tinted with merchant's own --quynt-brand) ── */
+    body.skin-warm .quynt-overlay .quynt-container,
+    body.skin-warm .quynt-overlay .quynt-chat {
+      background: color-mix(in srgb, var(--quynt-brand, #C9460E) 7%, #EFF1EC) !important;
     }
-    .v-clear-glass .quynt-header {
-      background: rgba(255, 255, 255, 0.26);
-      backdrop-filter: blur(8px);
-      color: var(--quynt-ink);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    body.skin-warm .quynt-overlay .quynt-msg-ai .quynt-msg-bubble,
+    body.skin-warm .quynt-overlay .quynt-product-card {
+      background: #FFFFFF !important;
+      border-color: color-mix(in srgb, var(--quynt-brand, #C9460E) 22%, #C9CFC2) !important;
     }
-    .store-dark .v-clear-glass .quynt-header {
-      background: rgba(255, 255, 255, 0.08);
-      color: #F4F7F2;
-      border-bottom-color: rgba(255, 255, 255, 0.16);
-    }
-    .v-clear-glass .quynt-hbtn {
-      background: rgba(18, 20, 15, 0.08);
-      color: var(--quynt-ink);
-    }
-    .store-dark .v-clear-glass .quynt-hbtn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #F4F7F2;
-    }
-    .v-clear-glass .quynt-chat { background: transparent; }
-    .v-clear-glass .quynt-msg--bot .quynt-bubble {
-      background: rgba(255, 255, 255, 0.46);
-      backdrop-filter: blur(8px);
-      border-color: rgba(255, 255, 255, 0.72);
-      color: var(--quynt-ink);
-    }
-    .store-dark .v-clear-glass .quynt-msg--bot .quynt-bubble {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.2);
-      color: #F4F7F2;
-    }
-    .v-clear-glass .quynt-msg--user .quynt-bubble {
-      background: rgba(201, 70, 14, 0.88);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(242, 112, 58, 0.55);
-    }
-    .v-clear-glass .quynt-card {
-      background: rgba(255, 255, 255, 0.48);
-      backdrop-filter: blur(10px);
-      border-color: rgba(255, 255, 255, 0.75);
-    }
-    .store-dark .v-clear-glass .quynt-card {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.2);
-      color: #F4F7F2;
-    }
-    .store-dark .v-clear-glass .quynt-card__price { color: var(--amber-lit); }
-    .store-dark .v-clear-glass .quynt-card__meta { color: rgba(244, 247, 242, 0.78); }
-    .store-dark .v-clear-glass .quynt-card__img { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: #D7DDD4; }
-    .store-dark .v-clear-glass .quynt-btn--ghost { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); color: #fff; }
-    .store-dark .v-clear-glass .quynt-btn--wa { color: #9CE087; border-color: rgba(156, 224, 135, 0.38); }
-    .v-clear-glass .quynt-chip {
-      background: rgba(255, 255, 255, 0.38);
-      backdrop-filter: blur(6px);
-    }
-    .store-dark .v-clear-glass .quynt-chip {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(242, 112, 58, 0.55);
-      color: #FFD6BF;
-    }
-    .v-clear-glass .quynt-input-area {
-      background: rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(10px);
-      border-top-color: rgba(255, 255, 255, 0.45);
-    }
-    .store-dark .v-clear-glass .quynt-input-area {
-      background: rgba(255, 255, 255, 0.06);
-      border-top-color: rgba(255, 255, 255, 0.16);
-    }
-    .v-clear-glass .quynt-input {
-      background: rgba(255, 255, 255, 0.55);
-      border-color: rgba(255, 255, 255, 0.75);
-      color: #12140F;
-    }
-    .store-dark .v-clear-glass .quynt-input {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.22);
-      color: #fff;
-    }
-    .store-dark .v-clear-glass .quynt-input::placeholder { color: rgba(244, 247, 242, 0.65); }
-    .store-dark .v-clear-glass .quynt-powered { color: rgba(244, 247, 242, 0.7); }
-    .v-clear-glass .quynt-lead { background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(10px); }
-    .store-dark .v-clear-glass .quynt-lead { background: rgba(13, 26, 21, 0.52); color: #F4F7F2; }
-    .store-dark .v-clear-glass .quynt-lead input { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.22); color: #fff; }
   </style>
 </head>
 <body>
 
-  <header class="toolbar">
-    <div class="brand-mark">
-      <svg viewBox="0 0 100 100" fill="none">
-        <path d="M50 8L59 41L92 50L59 59L50 92L41 59L8 50L41 41Z" fill="#F2703A" />
-      </svg>
-      <span class="brand-title">HOLLOU</span>
-      <span class="brand-sub">Prod Widget Evolutions</span>
+  <header class="demo-bar">
+    <div class="demo-brand">
+      <span>HOLLOU</span>
+      <span class="tag" id="branchBadge">pool/main</span>
     </div>
 
-    <div class="tabs" id="designTabs">
-      <button class="tab-btn" data-design="prod"><span class="tab-num">00</span> Prod Baseline</button>
-      <button class="tab-btn" data-design="v-glass"><span class="tab-num">01</span> Prod + Amber Glass</button>
-      <button class="tab-btn" data-design="v-spruce"><span class="tab-num">02</span> Prod + Editorial Spruce</button>
-      <button class="tab-btn" data-design="v-dark"><span class="tab-num">03</span> Prod + Dark Field</button>
-      <button class="tab-btn" data-design="v-handoff"><span class="tab-num">04</span> Prod + Handoff Bar</button>
-      <button class="tab-btn" data-design="v-spruce-glass"><span class="tab-num">05</span> Prod + Spruce Glass</button>
-      <button class="tab-btn active" data-design="v-clear-glass"><span class="tab-num">06</span> Prod + Clear Glass</button>
+    <div class="demo-tabs" id="skinTabs">
+      <button class="demo-tab" data-skin="skin-prod">00 Prod Baseline</button>
+      <button class="demo-tab" data-skin="skin-dark">01 Dark Field (Opt-in)</button>
+      <button class="demo-tab" data-skin="skin-clear-glass">02 Clear Glass (Compact)</button>
+      <button class="demo-tab" data-skin="skin-warm">03 Merchant Warmth</button>
     </div>
 
-    <div class="controls">
-      <div class="ctrl-group">
-        <button class="ctrl-btn on" id="btnDesktop">Desktop</button>
-        <button class="ctrl-btn" id="btnMobile">Mobile</button>
-      </div>
-      <div class="ctrl-group">
-        <button class="ctrl-btn on" id="btnStoreLight">Light Store</button>
-        <button class="ctrl-btn" id="btnStoreDark">Dark Store</button>
-      </div>
+    <div class="demo-controls">
+      <select class="demo-select" id="selStore" title="Merchant Preset">
+        <option value="decortel">Decortel (#C9460E · View Product)</option>
+        <option value="navy">Navy Store (#1E3A5F · Add to Cart)</option>
+        <option value="teal">Teal Store (#0F766E · Add to Cart)</option>
+        <option value="yellow">Yellow Store (#B45309 · Add to Cart)</option>
+        <option value="black">Near-Black (#141714 · Services)</option>
+      </select>
+
+      <select class="demo-select" id="selLayout" title="Layout Mode">
+        <option value="compact">Layout: Compact Card (Product Page)</option>
+        <option value="docked">Layout: Docked Column</option>
+        <option value="overlay">Layout: Centred Modal</option>
+      </select>
+
+      <select class="demo-select" id="selFooter" title="Footer Mode">
+        <option value="free">Footer: Free Plan</option>
+        <option value="paid">Footer: Paid Plan</option>
+      </select>
+
+      <select class="demo-select" id="selBranch" title="Widget Script Branch">
+        <option value="pool">Script: pool/main</option>
+        <option value="dev">Script: dev</option>
+      </select>
+
+      <button class="demo-btn" id="btnPageBg">Page: Light</button>
+      <button class="demo-btn" id="btnContrast">Check Contrast</button>
     </div>
   </header>
 
-  <main class="stage">
-    <aside class="sidebar">
-      <div class="design-brief" id="designBrief"></div>
+  <main class="store-page" data-hollou-product="1">
+    <div class="store-nav">
+      <div class="store-name" id="storeTitle">DECORTEL STUDIO</div>
+      <div class="store-meta" id="storeMeta">Indian Retail · ₹ INR · +91 98765 43210</div>
+    </div>
 
+    <div class="store-banner">
       <div>
-        <div class="spec-label">Built on Prod Structure</div>
-        <ul class="highlights" id="designTraits"></ul>
+        <h1 id="bannerHeadline">Handcrafted Brass &amp; Walnut Table Lamps</h1>
+        <p id="bannerSub">
+          Real <code>ai-buyer-agent.js</code> running with stubbed <code>/api/widget-config</code> and <code>/api/chat/stream</code>.
+          Open the chat launcher at the bottom right to test product swipe cards, lead capture, and skins.
+        </p>
       </div>
-
       <div>
-        <div class="spec-label">Demo Scenarios</div>
-        <div class="scenario-list" id="scenarioList">
-          <button class="scenario-btn active" data-scen="catalog" onclick="loadScenario('catalog', this)">
-            <strong>1. Product Search &amp; Cards</strong>
-            <span>Prod product cards, Add to Cart &amp; WhatsApp</span>
-          </button>
-          <button class="scenario-btn" data-scen="lead" onclick="loadScenario('lead', this)">
-            <strong>2. Inline Lead Capture</strong>
-            <span>Name + email/phone capture when gap occurs</span>
-          </button>
-          <button class="scenario-btn" data-scen="handoff" onclick="loadScenario('handoff', this)">
-            <strong>3. Policy &amp; Human Handoff</strong>
-            <span>Warranty reply + WhatsApp / Call buttons</span>
-          </button>
-        </div>
+        <button class="demo-btn on" id="btnOpenWidget" style="padding:10px 16px;font-size:13px;">Open Chat Widget</button>
       </div>
-    </aside>
+    </div>
 
-    <section class="canvas">
-      <div class="device-frame" id="deviceFrame">
-        <!-- Desktop Browser Chrome -->
-        <div class="browser-bar">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <div class="url-pill">https://apexhardware.com/power-tools/drills</div>
-        </div>
-        <!-- Mobile Phone Notch -->
-        <div class="mobile-notch"></div>
+    <div class="store-grid" id="storeGrid"></div>
 
-        <!-- Storefront Viewport -->
-        <div class="store-viewport">
-          <div class="store-nav">
-            <span class="store-logo">APEX HARDWARE</span>
-            <div class="store-links">
-              <span>Drills</span><span>Batteries</span><span>Warranty</span><span>Cart (<span id="storeCartCount">1</span>)</span>
-            </div>
-          </div>
-
-          <div class="store-hero">
-            <div class="kicker">20V Brushless Series</div>
-            <h3>Commercial tools built for <em>daily job-site work.</em></h3>
-            <p>Compare torque, battery runtime, and kit pricing—or ask the HOLLOU assistant on the right.</p>
-          </div>
-
-          <div class="store-grid">
-            <div class="store-item">
-              <div class="store-item-img">20V DRILL</div>
-              <strong>20V Brushless Drill</strong>
-              <span>$89.99</span>
-            </div>
-            <div class="store-item">
-              <div class="store-item-img">IMPACT</div>
-              <strong>Compact Impact Kit</strong>
-              <span>$114.00</span>
-            </div>
-            <div class="store-item">
-              <div class="store-item-img">5.0AH PACK</div>
-              <strong>5.0Ah Lithium Pack</strong>
-              <span>$64.00</span>
-            </div>
-          </div>
-
-          <!-- Widget Anchored Inside Device Frame -->
-          <div class="widget-anchor">
-            <div class="quynt-container v-glass" id="chatWin">
-              <div class="quynt-header">
-                <div class="quynt-header__brand">
-                  <div class="quynt-header__mark">
-                    <svg viewBox="0 0 100 100" fill="none">
-                      <path d="M50 8L59 41L92 50L59 59L50 92L41 59L8 50L41 41Z" fill="#C9460E" />
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="quynt-header__merchant">Apex Hardware</div>
-                    <div class="quynt-header__sub">Shopping assistant</div>
-                  </div>
-                </div>
-                <div class="quynt-header__controls">
-                  <button class="quynt-hbtn quynt-hbtn--cart">Cart (<span id="widgetCartCount">1</span>)</button>
-                  <button class="quynt-hbtn quynt-hbtn--new" onclick="loadScenario('catalog')">New</button>
-                  <button class="quynt-hbtn" onclick="toggleWin()" title="Minimize">&times;</button>
-                </div>
-              </div>
-
-              <div class="quynt-handoff-bar">
-                <span style="font-family:var(--font-data);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#4A5145;">Talk to a person</span>
-                <div style="display:flex;gap:6px;">
-                  <button class="quynt-btn quynt-btn--wa" style="padding:3px 8px;font-size:10.5px;" onclick="addBotText('Opening WhatsApp chat with Apex Hardware…')">WhatsApp</button>
-                  <button class="quynt-btn quynt-btn--ghost" style="padding:3px 8px;font-size:10.5px;background:#fff;" onclick="addBotText('Requesting call back from +1 (555) 014-8920…')">Call back</button>
-                </div>
-              </div>
-
-              <div class="quynt-chat" id="chatBody"></div>
-
-              <div class="quynt-input-area">
-                <form class="quynt-composer" onsubmit="handleSend(event)">
-                  <input class="quynt-input" id="chatInput" type="text" placeholder="Ask about products, specs, or policies…" autocomplete="off" />
-                  <button class="quynt-send" type="submit">Send</button>
-                </form>
-                <div class="quynt-powered">
-                  <span>Answers from Apex Hardware</span>
-                  <span>Powered by HOLLOU</span>
-                </div>
-              </div>
-            </div>
-
-            <button class="quynt-trigger" onclick="toggleWin()">
-              <svg width="15" height="15" viewBox="0 0 100 100" fill="none">
-                <path d="M50 8L59 41L92 50L59 59L50 92L41 59L8 50L41 41Z" fill="currentColor" />
-              </svg>
-              <span>Ask Apex Hardware</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="audit-bar" id="auditBar">
+      <strong>Status:</strong> Loaded real <code id="loadedScriptName">ai-buyer-agent.pool.js</code>.
+      <span id="layoutNote"></span>
+      <div id="contrastOut" style="margin-top:6px;"></div>
+    </div>
   </main>
 
   <script>
-    const DESIGNS = {
-      "prod": {
-        spec: "00 · Live on hollou.ai",
-        title: "Prod Baseline",
-        desc: "Exact production widget: flat #C9460E header, circular white spark mark, #EFF1EC body, white cards, and #C9460E user bubbles.",
-        traits: [
-          "Exact CSS tokens from ai-buyer-agent.js",
-          "Flat #C9460E header with Cart, New & Close pills",
-          "Standard white cards on #EFF1EC drafting paper"
-        ]
-      },
-      "v-glass": {
-        spec: "01 · Glassmorphism Layer",
-        title: "Prod + Amber Glass",
-        desc: "Keeps the exact prod widget layout and controls, adding a translucent copper-orange frosted glass container (backdrop-filter blur) over Light & Dark storefronts.",
-        traits: [
-          "Same prod header, circular mark & card anatomy",
-          "22px frosted glass translucency with orange tint",
-          "Auto-adapts glass contrast for Light & Dark stores"
-        ]
-      },
-      "v-spruce": {
-        spec: "02 · hollou.ai Brand Alignment",
-        title: "Prod + Editorial Spruce",
-        desc: "Keeps the prod card body while upgrading the header to hollou.ai’s Deep Spruce (#0D1A15) with a 3px amber top rule and source provenance line.",
-        traits: [
-          "Deep Spruce (#0D1A15) header + 3px #D1490F top border",
-          "Adds JetBrains Mono provenance source line",
-          "Matches hollou.ai’s homepage & pricing aesthetic"
-        ]
-      },
-      "v-dark": {
-        spec: "03 · Dark Mode Skin",
-        title: "Prod + Dark Field",
-        desc: "Full dark-mode skin on top of the prod structure using hollou.ai’s Deep Spruce (#0D1A15 / #152420) surfaces and copper-lit accents.",
-        traits: [
-          "Built for dark-themed merchant storefronts",
-          "Preserves every prod button & card layout",
-          "High-contrast #E9EDE6 text & #F2703A price tags"
-        ]
-      },
-      "v-handoff": {
-        spec: "04 · Conversion Boost",
-        title: "Prod + Handoff Bar",
-        desc: "Adds a slim persistent WhatsApp / Call back bar directly under the prod header plus grounded source lines on replies.",
-        traits: [
-          "Zero visual overhaul — 100% prod look & feel",
-          "Always-visible WhatsApp & Call back bar",
-          "Provenance line on grounded catalog replies"
-        ]
-      },
-      "v-spruce-glass": {
-        spec: "05 · Smoked Glassmorphism",
-        title: "Prod + Spruce Glass",
-        desc: "Frosted smoked Deep Spruce glass (backdrop-filter blur 24px) paired with HOLLOU’s copper-orange actions and specular glass borders.",
-        traits: [
-          "Smoked Deep Spruce (#0D1A15) frosted translucency",
-          "2px copper-lit top accent & specular edge highlight",
-          "High-contrast #E9EDE6 ink on both Light & Dark stores"
-        ]
-      },
-      "v-clear-glass": {
-        spec: "06 · Transparent Crystal Glass",
-        title: "Prod + Clear Glass",
-        desc: "Ultra-transparent crystal glass window with minimal tint and light 11px blur so the merchant’s storefront shines cleanly right through the widget.",
-        traits: [
-          "Crystal-clear transparent container & header",
-          "Crisp 1px specular white glass borders",
-          "Signature #C9460E orange CTAs & user bubbles"
-        ]
+    (function () {
+      var P = window.__DEMO_PARAMS;
+
+      // Inline SVG data-URI product images (zero external network calls)
+      function svgImg(label, bg, fg) {
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240">' +
+          '<rect width="320" height="240" fill="' + bg + '"/>' +
+          '<circle cx="160" cy="105" r="46" fill="' + fg + '" opacity="0.22"/>' +
+          '<text x="160" y="195" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="' + fg + '">' + label + '</text>' +
+          '</svg>';
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
       }
-    };
 
-    let cartCount = 1;
-    let windowOpen = true;
-    const chatBody = document.getElementById("chatBody");
-    const chatWin = document.getElementById("chatWin");
-    const deviceFrame = document.getElementById("deviceFrame");
+      var STORES = {
+        decortel: {
+          name: "Decortel",
+          brand: "#C9460E",
+          cartMode: "view",
+          headline: "Handcrafted Brass & Walnut Lighting",
+          sub: "Custom site (View Product only — no Add to Cart), Indian ₹ pricing, +91 support.",
+          greeting: "Hi! Ask me about any lamp, shade size, or delivery timelines.",
+          suggestions: ["Show lamps under ₹5,000", "Show all 6 lighting picks", "Return policy", "Bulk order quote"],
+          products: [
+            { id: "dec-1", title: "Kaveri Brass Table Lamp", price: 3499, compare_at_price: 4200, currency: "INR", url: "#kaveri", image_url: svgImg("Kaveri Lamp", "#F8E3D8", "#9A3609") },
+            { id: "dec-2", title: "Malabar Walnut Pendant", price: 4850, currency: "INR", url: "#malabar", image_url: svgImg("Malabar Pendant", "#EFECE6", "#3D4438") },
+            { id: "dec-3", title: "Konkan Matte Wall Sconce", price: 2299, currency: "INR", url: "#konkan", image_url: svgImg("Konkan Sconce", "#F3E8E2", "#C9460E") },
+            { id: "dec-4", title: "Jaipur Fluted Floor Lamp", price: 8999, currency: "INR", url: "#jaipur", image_url: svgImg("Jaipur Floor", "#E6E9E1", "#12140F") },
+            { id: "dec-5", title: "Deccan Linear Chandelier", price: 12450, currency: "INR", url: "#deccan", image_url: svgImg("Deccan Linear", "#EDE6DF", "#7C2D12") },
+            { id: "dec-6", title: "Nilgiri Linen Shade Kit", price: 1499, currency: "INR", url: "#nilgiri", image_url: svgImg("Nilgiri Shade", "#F5F3EE", "#4A5145") }
+          ]
+        },
+        navy: {
+          name: "Harbour Tools",
+          brand: "#1E3A5F",
+          cartMode: "cart",
+          headline: "Marine & Industrial Hardware",
+          sub: "Shopify store (Add to Cart enabled) with Navy brand colour #1E3A5F.",
+          greeting: "Hello! Ask about specs, compatibility, or warranty coverage.",
+          suggestions: ["Cordless drills under ₹10,000", "Show all 6 tools", "Warranty policy", "Custom bulk order"],
+          products: [
+            { id: "nav-1", shopify_variant_id: "101", title: "20V Brushless Drill", price: 7499, currency: "INR", url: "#drill", image_url: svgImg("20V Drill", "#E2E8F0", "#1E3A5F") },
+            { id: "nav-2", shopify_variant_id: "102", title: "Compact Impact Driver", price: 9250, currency: "INR", url: "#impact", image_url: svgImg("Impact Kit", "#CBD5E1", "#0F172A") },
+            { id: "nav-3", shopify_variant_id: "103", title: "5.0Ah Lithium Pack", price: 4899, currency: "INR", url: "#battery", image_url: svgImg("5.0Ah Pack", "#E2E8F0", "#1E3A5F") },
+            { id: "nav-4", shopify_variant_id: "104", title: "Laser Distance Meter", price: 5499, currency: "INR", url: "#laser", image_url: svgImg("Laser Meter", "#F1F5F9", "#334155") },
+            { id: "nav-5", shopify_variant_id: "105", title: "Stainless Torque Wrench", price: 6200, currency: "INR", url: "#wrench", image_url: svgImg("Torque Wrench", "#E2E8F0", "#1E3A5F") },
+            { id: "nav-6", shopify_variant_id: "106", title: "Waterproof Tool Case", price: 3199, currency: "INR", url: "#case", image_url: svgImg("Tool Case", "#CBD5E1", "#0F172A") }
+          ]
+        },
+        teal: {
+          name: "Veda Botanics",
+          brand: "#0F766E",
+          cartMode: "cart",
+          headline: "Cold-Pressed Skincare & Apothecary",
+          sub: "WooCommerce store (Add to Cart enabled) with Teal brand colour #0F766E.",
+          greeting: "Hi! Ask about ingredients, skin types, or shipping.",
+          suggestions: ["Cleansers under ₹2,000", "Show all 6 skincare picks", "Shipping policy", "Wholesale inquiry"],
+          products: [
+            { id: "tea-1", woocommerce_product_id: 201, title: "Kumkumadi Face Oil", price: 1850, currency: "INR", url: "#oil", image_url: svgImg("Face Oil", "#CCFBF1", "#0F766E") },
+            { id: "tea-2", woocommerce_product_id: 202, title: "Vetiver Gel Cleanser", price: 1199, currency: "INR", url: "#gel", image_url: svgImg("Gel Cleanser", "#E6FFFA", "#115E59") },
+            { id: "tea-3", woocommerce_product_id: 203, title: "Saffron Night Cream", price: 2450, currency: "INR", url: "#cream", image_url: svgImg("Night Cream", "#CCFBF1", "#0F766E") },
+            { id: "tea-4", woocommerce_product_id: 204, title: "Rosewater Mist", price: 899, currency: "INR", url: "#mist", image_url: svgImg("Rose Mist", "#F0FDFA", "#134E4A") },
+            { id: "tea-5", woocommerce_product_id: 205, title: "Neem Clay Mask", price: 1350, currency: "INR", url: "#mask", image_url: svgImg("Clay Mask", "#CCFBF1", "#0F766E") },
+            { id: "tea-6", woocommerce_product_id: 206, title: "Bakuchiol Eye Serum", price: 1999, currency: "INR", url: "#serum", image_url: svgImg("Eye Serum", "#E6FFFA", "#115E59") }
+          ]
+        },
+        yellow: {
+          name: "Solaris Packs",
+          brand: "#B45309",
+          cartMode: "cart",
+          headline: "Portable Solar & Camping Gear",
+          sub: "Shopify store with Amber/Gold brand colour #B45309.",
+          greeting: "Hey there! Ask about wattages, battery capacity, or solar panels.",
+          suggestions: ["Panels under ₹15,000", "Show all 6 gear picks", "Warranty policy", "Custom fleet order"],
+          products: [
+            { id: "yel-1", shopify_variant_id: "301", title: "100W Folding Solar Panel", price: 12999, currency: "INR", url: "#panel", image_url: svgImg("100W Solar", "#FEF3C7", "#B45309") },
+            { id: "yel-2", shopify_variant_id: "302", title: "300Wh Power Station", price: 19499, currency: "INR", url: "#station", image_url: svgImg("300Wh Pack", "#FDE68A", "#92400E") },
+            { id: "yel-3", shopify_variant_id: "303", title: "LED Camp Lantern", price: 2150, currency: "INR", url: "#lantern", image_url: svgImg("Camp Lantern", "#FEF3C7", "#B45309") },
+            { id: "yel-4", shopify_variant_id: "304", title: "USB-C PD Car Charger", price: 1650, currency: "INR", url: "#charger", image_url: svgImg("PD Charger", "#FEF9C3", "#854D0E") },
+            { id: "yel-5", shopify_variant_id: "305", title: "Insulated 24L Cooler", price: 6800, currency: "INR", url: "#cooler", image_url: svgImg("24L Cooler", "#FEF3C7", "#B45309") },
+            { id: "yel-6", shopify_variant_id: "306", title: "Heavy Duty Extension Lead", price: 1299, currency: "INR", url: "#lead", image_url: svgImg("Ext Lead", "#FDE68A", "#92400E") }
+          ]
+        },
+        black: {
+          name: "Apex Logistics",
+          brand: "#141714",
+          cartMode: "services",
+          headline: "Cold-Chain Freight & Warehousing",
+          sub: "Services store (no product cards) with Near-Black brand #141714.",
+          greeting: "Welcome! Ask about service lanes, SLA tiers, or request a callback.",
+          suggestions: ["Bengaluru to Delhi lanes", "Temperature monitoring", "Talk to the team"],
+          products: []
+        }
+      };
 
-    function updateCart(delta) {
-      cartCount += delta;
-      document.getElementById("widgetCartCount").textContent = cartCount;
-      document.getElementById("storeCartCount").textContent = cartCount;
-    }
+      var store = STORES[P.store] || STORES.decortel;
 
-    function toggleWin() {
-      windowOpen = !windowOpen;
-      chatWin.style.display = windowOpen ? "flex" : "none";
-      deviceFrame.classList.toggle("closed", !windowOpen);
-    }
+      // Apply initial page UI
+      if (P.bg === "dark") document.body.classList.add("bg-dark");
+      document.body.classList.add(P.skin);
+      document.getElementById("branchBadge").textContent = P.branch === "dev" ? "dev" : "pool/main";
+      document.getElementById("loadedScriptName").textContent = P.branch === "dev" ? "ai-buyer-agent.dev.js" : "ai-buyer-agent.pool.js";
+      document.getElementById("storeTitle").textContent = store.name.toUpperCase();
+      document.getElementById("bannerHeadline").textContent = store.headline;
+      document.getElementById("bannerSub").textContent = store.sub;
 
-    function setDesign(key) {
-      chatWin.className = "quynt-container" + (key === "prod" ? "" : " " + key);
-      const meta = DESIGNS[key];
-      document.querySelectorAll("#designTabs .tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.design === key);
+      // Set select values
+      document.getElementById("selStore").value = P.store;
+      document.getElementById("selLayout").value = P.layout;
+      document.getElementById("selFooter").value = P.footer;
+      document.getElementById("selBranch").value = P.branch;
+      if (P.bg === "dark") {
+        var bgBtn = document.getElementById("btnPageBg");
+        bgBtn.textContent = "Page: Dark";
+        bgBtn.classList.add("on");
+      }
+
+      // Render store preview grid
+      var grid = document.getElementById("storeGrid");
+      if (store.products.length) {
+        grid.innerHTML = store.products.slice(0, 4).map(function (item) {
+          return '<div class="store-card"><img src="' + item.image_url + '" alt="' + item.title + '"/><h3>' +
+            item.title + '</h3><div class="price">₹' + item.price.toLocaleString("en-IN") + '</div></div>';
+        }).join("");
+      } else {
+        grid.innerHTML = '<div class="store-card"><h3>Services Storefront</h3><p style="font-size:12.5px;opacity:.75">No product cards rendered in chat for services businesses.</p></div>';
+      }
+
+      // Update layout note
+      function updateLayoutNote() {
+        var isGlass = document.body.classList.contains("skin-clear-glass");
+        var note = document.getElementById("layoutNote");
+        if (isGlass && P.layout !== "compact") {
+          note.innerHTML = ' <span class="audit-warn">Note: Clear Glass applies ONLY to Compact Card layout on desktop product pages; falling back to solid surfaces in ' + P.layout + ' mode.</span>';
+        } else if (isGlass) {
+          note.innerHTML = ' <span class="audit-pass">Clear Glass active on desktop Compact Card layout (1 blur layer, ≥88% solid text surfaces).</span>';
+        } else {
+          note.textContent = " Active layout: " + P.layout + ".";
+        }
+      }
+
+      // Sync skin tabs
+      document.querySelectorAll("#skinTabs .demo-tab").forEach(function (btn) {
+        btn.classList.toggle("active", btn.dataset.skin === P.skin);
+        btn.addEventListener("click", function () {
+          ["skin-prod", "skin-dark", "skin-clear-glass", "skin-warm"].forEach(function (c) {
+            document.body.classList.remove(c);
+          });
+          document.body.classList.add(btn.dataset.skin);
+          document.querySelectorAll("#skinTabs .demo-tab").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          P.skin = btn.dataset.skin;
+          updateLayoutNote();
+        });
       });
-      document.getElementById("designBrief").innerHTML = `
-        <div class="spec-label">${meta.spec}</div>
-        <h2>${meta.title}</h2>
-        <p>${meta.desc}</p>
-      `;
-      document.getElementById("designTraits").innerHTML = meta.traits.map((t) => `<li>${t}</li>`).join("");
-    }
+      updateLayoutNote();
 
-    document.getElementById("designTabs").addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab-btn");
-      if (btn) setDesign(btn.dataset.design);
-    });
-
-    document.getElementById("btnDesktop").addEventListener("click", () => {
-      deviceFrame.classList.remove("mobile");
-      document.getElementById("btnDesktop").classList.add("on");
-      document.getElementById("btnMobile").classList.remove("on");
-    });
-
-    document.getElementById("btnMobile").addEventListener("click", () => {
-      deviceFrame.classList.add("mobile");
-      document.getElementById("btnMobile").classList.add("on");
-      document.getElementById("btnDesktop").classList.remove("on");
-    });
-
-    document.getElementById("btnStoreLight").addEventListener("click", () => {
-      deviceFrame.classList.remove("store-dark");
-      document.getElementById("btnStoreLight").classList.add("on");
-      document.getElementById("btnStoreDark").classList.remove("on");
-    });
-
-    document.getElementById("btnStoreDark").addEventListener("click", () => {
-      deviceFrame.classList.add("store-dark");
-      document.getElementById("btnStoreDark").classList.add("on");
-      document.getElementById("btnStoreLight").classList.remove("on");
-    });
-
-    function addBotText(text) {
-      const el = document.createElement("div");
-      el.className = "quynt-msg quynt-msg--bot";
-      el.innerHTML = `<div class="quynt-bubble">${text}</div>`;
-      chatBody.appendChild(el);
-      chatBody.scrollTop = chatBody.scrollHeight;
-    }
-
-    function loadScenario(type, btnEl) {
-      if (btnEl) {
-        document.querySelectorAll("#scenarioList .scenario-btn").forEach((b) => b.classList.remove("active"));
-        btnEl.classList.add("active");
+      // Reload helper for config/layout/branch changes
+      function reloadWith(k, v) {
+        var next = new URLSearchParams(location.search);
+        next.set(k, v);
+        next.set("skin", P.skin);
+        next.set("bg", document.body.classList.contains("bg-dark") ? "dark" : "light");
+        location.search = next.toString();
       }
-      chatBody.innerHTML = "";
-      if (type === "catalog") {
-        chatBody.innerHTML = `
-          <div class="quynt-msg quynt-msg--bot">
-            <div class="quynt-bubble">Hi! Ask me about any tool, compatibility, or store policy — I answer straight from our catalog.</div>
-          </div>
-          <div class="quynt-msg quynt-msg--user"><div class="quynt-bubble">Do you have cordless drills under $120?</div></div>
-          <div class="quynt-msg quynt-msg--bot">
-            <div class="quynt-bubble">
-              Yes — two brushless 20V drills under $120 are in stock:
-              <div class="quynt-provenance"><i></i> Grounded in 2 catalog items</div>
-            </div>
-            <div class="quynt-cards">
-              <div class="quynt-card">
-                <div class="quynt-card__img">20V PRO</div>
-                <div>
-                  <div class="quynt-card__top">
-                    <span class="quynt-card__title">Apex 20V Brushless Drill Driver</span>
-                    <span class="quynt-card__price">$89.99</span>
-                  </div>
-                  <div class="quynt-card__meta">550 in-lbs torque · 2.0Ah battery &amp; charger included</div>
-                  <div class="quynt-card__actions">
-                    <button class="quynt-btn quynt-btn--primary" onclick="this.textContent='Added ✓';updateCart(1)">Add to Cart</button>
-                    <button class="quynt-btn quynt-btn--ghost" onclick="addBotText('Opening Apex 20V Brushless Drill Driver page.')">View</button>
-                    <button class="quynt-btn quynt-btn--wa" onclick="addBotText('Opening WhatsApp for Apex 20V Brushless Drill Driver…')">WhatsApp</button>
-                  </div>
-                </div>
-              </div>
-              <div class="quynt-card">
-                <div class="quynt-card__img">COMPACT</div>
-                <div>
-                  <div class="quynt-card__top">
-                    <span class="quynt-card__title">Apex Compact Impact Drill Kit</span>
-                    <span class="quynt-card__price">$114.00</span>
-                  </div>
-                  <div class="quynt-card__meta">1,500 in-lbs impact · Ultra-short 5.1" head</div>
-                  <div class="quynt-card__actions">
-                    <button class="quynt-btn quynt-btn--primary" onclick="this.textContent='Added ✓';updateCart(1)">Add to Cart</button>
-                    <button class="quynt-btn quynt-btn--ghost" onclick="addBotText('Opening Apex Compact Impact Drill Kit page.')">View</button>
-                    <button class="quynt-btn quynt-btn--wa" onclick="addBotText('Opening WhatsApp for Apex Compact Impact Drill Kit…')">WhatsApp</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="quynt-suggestions">
-              <button class="quynt-chip" onclick="sendPreset('Compare battery runtime')">Compare battery runtime</button>
-              <button class="quynt-chip" onclick="loadScenario('handoff')">Warranty terms?</button>
-              <button class="quynt-chip" onclick="loadScenario('lead')">Bulk order quote</button>
-            </div>
-          </div>
-        `;
-      } else if (type === "lead") {
-        chatBody.innerHTML = `
-          <div class="quynt-msg quynt-msg--user"><div class="quynt-bubble">Can you supply 40 units with custom laser engraving by Friday?</div></div>
-          <div class="quynt-msg quynt-msg--bot">
-            <div class="quynt-bubble">
-              Our published catalog doesn’t list custom engraving turnaround times for bulk orders. Leave your details and our team will follow up:
-            </div>
-            <form class="quynt-lead" onsubmit="event.preventDefault();this.innerHTML='<h4>Thanks — got it ✓</h4><p style=\\'font-size:12px;opacity:.8\\'>Someone from Apex Hardware will be in touch.</p>';">
-              <h4>Leave your details</h4>
-              <input type="text" placeholder="Your name" required />
-              <input type="text" placeholder="Work email or phone (+1 415 555 0134)" required />
-              <div style="display:flex;gap:8px;margin-top:2px;">
-                <button class="quynt-btn quynt-btn--primary" type="submit">Send</button>
-                <button class="quynt-btn quynt-btn--wa" type="button" onclick="addBotText('Opening WhatsApp chat…')">Ask on WhatsApp</button>
-              </div>
-            </form>
-          </div>
-        `;
-      } else if (type === "handoff") {
-        chatBody.innerHTML = `
-          <div class="quynt-msg quynt-msg--user"><div class="quynt-bubble">How do warranty claims work on 20V tools?</div></div>
-          <div class="quynt-msg quynt-msg--bot">
-            <div class="quynt-bubble">
-              Apex 20V brushless tools carry a <strong>3-year limited warranty</strong> covering motor and gearbox defects from the date of purchase. Battery packs are covered for 2 years.
-              <div class="quynt-provenance"><i></i> Source: Warranty Policy · Page 2</div>
-            </div>
-            <div class="quynt-suggestions">
-              <button class="quynt-chip" onclick="addBotText('Connecting you on WhatsApp…')">Chat on WhatsApp</button>
-              <button class="quynt-chip" onclick="addBotText('Requesting call back…')">Request call back</button>
-              <button class="quynt-chip" onclick="loadScenario('catalog')">Back to drills</button>
-            </div>
-          </div>
-        `;
+      document.getElementById("selStore").addEventListener("change", function (e) { reloadWith("store", e.target.value); });
+      document.getElementById("selLayout").addEventListener("change", function (e) { reloadWith("layout", e.target.value); });
+      document.getElementById("selFooter").addEventListener("change", function (e) { reloadWith("footer", e.target.value); });
+      document.getElementById("selBranch").addEventListener("change", function (e) { reloadWith("branch", e.target.value); });
+
+      document.getElementById("btnPageBg").addEventListener("click", function (e) {
+        var dark = document.body.classList.toggle("bg-dark");
+        e.target.textContent = dark ? "Page: Dark" : "Page: Light";
+        e.target.classList.toggle("on", dark);
+      });
+
+      // Automated WCAG AA Contrast Checker
+      function parseRgb(str) {
+        var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(str || "");
+        return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [255, 255, 255];
       }
-      chatBody.scrollTop = chatBody.scrollHeight;
-    }
+      function lum(rgb) {
+        var a = rgb.map(function (v) {
+          v /= 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+      }
+      function ratio(c1, c2) {
+        var l1 = lum(c1), l2 = lum(c2);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      }
+      document.getElementById("btnContrast").addEventListener("click", function () {
+        var out = document.getElementById("contrastOut");
+        var bubble = document.querySelector(".quynt-msg-ai .quynt-msg-bubble");
+        var chip = document.querySelector(".quynt-suggestion");
+        var footer = document.querySelector(".quynt-footer");
+        if (!bubble) {
+          out.innerHTML = '<span class="audit-warn">Open the chat widget first to measure rendered contrast.</span>';
+          return;
+        }
+        var bStyle = getComputedStyle(bubble);
+        var bRatio = ratio(parseRgb(bStyle.color), parseRgb(bStyle.backgroundColor));
+        var parts = ["Bot bubble text: <strong>" + bRatio.toFixed(2) + ":1</strong> " + (bRatio >= 4.5 ? '<span class="audit-pass">PASS AA</span>' : '<span class="audit-warn">FAIL</span>')];
+        if (chip) {
+          var cStyle = getComputedStyle(chip);
+          var cBg = cStyle.backgroundColor === "rgba(0, 0, 0, 0)" ? getComputedStyle(document.querySelector(".quynt-container")).backgroundColor : cStyle.backgroundColor;
+          var cRatio = ratio(parseRgb(cStyle.color), parseRgb(cBg));
+          parts.push("Chip text: <strong>" + cRatio.toFixed(2) + ":1</strong> " + (cRatio >= 4.5 ? '<span class="audit-pass">PASS AA</span>' : '<span class="audit-warn">FAIL</span>'));
+        }
+        if (footer) {
+          var fStyle = getComputedStyle(footer);
+          var fBg = getComputedStyle(document.querySelector(".quynt-container")).backgroundColor;
+          var fRatio = ratio(parseRgb(fStyle.color), parseRgb(fBg));
+          parts.push("Footer text: <strong>" + fRatio.toFixed(2) + ":1</strong> " + (fRatio >= 4.5 ? '<span class="audit-pass">PASS AA</span>' : '<span class="audit-warn">FAIL</span>'));
+        }
+        out.innerHTML = parts.join(" &nbsp;|&nbsp; ");
+      });
 
-    function sendPreset(text) {
-      document.getElementById("chatInput").value = text;
-      handleSend(new Event("submit"));
-    }
+      // ── Stub window.fetch for ai-buyer-agent.js (0 model credits, 100% offline-safe) ──
+      var realFetch = window.fetch ? window.fetch.bind(window) : null;
+      window.fetch = function (url, init) {
+        var s = String(url || "");
+        if (s.indexOf("https://demo.hollou.local") !== 0) {
+          return realFetch ? realFetch(url, init) : Promise.reject(new Error("Blocked external fetch"));
+        }
 
-    function handleSend(e) {
-      e.preventDefault();
-      const input = document.getElementById("chatInput");
-      const val = input.value.trim();
-      if (!val) return;
-      input.value = "";
+        if (s.indexOf("/api/widget-config") !== -1) {
+          return Promise.resolve(new Response(JSON.stringify({
+            merchant_name: store.name,
+            brand_color: store.brand,
+            currency: "INR",
+            show_cart: store.cartMode === "cart",
+            show_products: store.cartMode !== "services",
+            show_suggested_questions: true,
+            show_contact_cta: true,
+            agent_offers: true,
+            lead_capture: true,
+            lead_capture_after_turns: 2,
+            panel_layout: P.layout === "docked" ? "docked" : "overlay",
+            launcher_style: "face",
+            show_powered_by: true,
+            pool_badge: P.footer === "free" ? { signup_url: "https://hollou.ai/start", report_url: "https://hollou.ai/report" } : null,
+            whatsapp_number: "+91 98765 43210",
+            phone_number: "+91 98765 43210",
+            contact_url: "https://hollou.ai/contact",
+            suggested_questions: store.suggestions,
+            greeting: store.greeting
+          }), { status: 200, headers: { "Content-Type": "application/json" } }));
+        }
 
-      const u = document.createElement("div");
-      u.className = "quynt-msg quynt-msg--user";
-      u.innerHTML = `<div class="quynt-bubble"></div>`;
-      u.querySelector(".quynt-bubble").textContent = val;
-      chatBody.appendChild(u);
+        if (s.indexOf("/api/chat/stream") !== -1) {
+          var body = {};
+          try { body = JSON.parse((init && init.body) || "{}"); } catch (_) {}
+          var q = String(body.message || "").toLowerCase();
 
-      setTimeout(() => {
-        const b = document.createElement("div");
-        b.className = "quynt-msg quynt-msg--bot";
-        b.innerHTML = `
-          <div class="quynt-bubble">
-            The 2.0Ah pack runs ~45 minutes of continuous driving; the 5.0Ah pack doubles runtime to ~95 minutes.
-            <div class="quynt-provenance"><i></i> Source: 20V Battery Spec Sheet</div>
-          </div>
-        `;
-        chatBody.appendChild(b);
-        chatBody.scrollTop = chatBody.scrollHeight;
-      }, 300);
-      chatBody.scrollTop = chatBody.scrollHeight;
-    }
+          var replyText = "Here are matching options from " + store.name + "'s catalog:";
+          var prods = store.products.slice(0, 3);
+          var sources = [];
+          var forceLead = false;
 
-    loadScenario("catalog");
-    setDesign("v-clear-glass");
+          if (q.indexOf("6") !== -1 || q.indexOf("all") !== -1 || q.indexOf("list") !== -1) {
+            replyText = "Here are 6 options from " + store.name + "'s catalog:";
+            prods = store.products.slice(0, 6);
+          } else if (q.indexOf("policy") !== -1 || q.indexOf("warranty") !== -1 || q.indexOf("return") !== -1 || q.indexOf("shipping") !== -1) {
+            replyText = store.name + " offers a 30-day return window on unused items and standard manufacturer warranty support. Reach our team on +91 98765 43210 for assistance.";
+            prods = [];
+            sources = [{ title: "Store Policies", url: "#policies" }];
+          } else if (q.indexOf("bulk") !== -1 || q.indexOf("custom") !== -1 || q.indexOf("quote") !== -1 || q.indexOf("talk") !== -1) {
+            replyText = "Custom bulk quotes are handled directly by our team. Share your contact details below and we will follow up.";
+            prods = [];
+            forceLead = true;
+          } else if (store.cartMode === "services") {
+            replyText = store.name + " operates daily temperature-controlled lanes between Bengaluru, Mumbai, and Delhi with live telemetry.";
+            prods = [];
+            sources = [{ title: "Service Lanes", url: "#lanes" }];
+          }
+
+          var encoder = new TextEncoder();
+          var stream = new ReadableStream({
+            start: function (controller) {
+              var chunks = replyText.split(" ");
+              var idx = 0;
+              function pushNext() {
+                if (idx < chunks.length) {
+                  var piece = (idx === 0 ? "" : " ") + chunks[idx++];
+                  controller.enqueue(encoder.encode("data: " + JSON.stringify({ text: piece }) + "\n\n"));
+                  setTimeout(pushNext, 18);
+                } else {
+                  controller.enqueue(encoder.encode("data: " + JSON.stringify({
+                    done: true,
+                    products: prods,
+                    suggested_questions: store.suggestions,
+                    sources: sources,
+                    informational: prods.length === 0 && !forceLead,
+                    contact_cta: forceLead ? { reason: "unanswered", label: "Talk to the team" } : null
+                  }) + "\n\n"));
+                  controller.close();
+                }
+              }
+              pushNext();
+            }
+          });
+          return Promise.resolve(new Response(stream, {
+            status: 200,
+            headers: { "Content-Type": "text/event-stream" }
+          }));
+        }
+
+        if (s.indexOf("/api/chat/thread") !== -1) {
+          return Promise.resolve(new Response(JSON.stringify({ turns: [] }), {
+            status: 200, headers: { "Content-Type": "application/json" }
+          }));
+        }
+
+        return Promise.resolve(new Response(JSON.stringify({ ok: true }), {
+          status: 200, headers: { "Content-Type": "application/json" }
+        }));
+      };
+
+      // Dynamically inject the real production widget script
+      var wScript = document.createElement("script");
+      wScript.src = P.branch === "dev" ? "./ai-buyer-agent.dev.js" : "./ai-buyer-agent.pool.js";
+      wScript.setAttribute("data-merchant", "demo-" + P.store);
+      wScript.setAttribute("data-api", "https://demo.hollou.local");
+      document.body.appendChild(wScript);
+
+      document.getElementById("btnOpenWidget").addEventListener("click", function () {
+        var trigger = document.querySelector(".quynt-trigger");
+        if (trigger) trigger.click();
+      });
+    })();
   </script>
 </body>
 </html>

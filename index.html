@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HOLLOU — Real Widget Skin &amp; Layout Lab</title>
   <script>
-    // Parse query params early so <meta property="og:type"> and fetch stubs are ready BEFORE ai-buyer-agent.js executes
     (function () {
       var p = new URLSearchParams(location.search);
       window.__DEMO_PARAMS = {
@@ -211,10 +210,10 @@
 
     /* ════════════════════════════════════════════════════════════════════
        MODIFIER SKINS ON TOP OF REAL PRODUCTION .quynt-* CLASSES
-       (Zero changes to ai-buyer-agent.js — skin-prod has 0 overrides)
+       Exact class names from ai-buyer-agent.pool.js
        ════════════════════════════════════════════════════════════════════ */
 
-    /* ── Skin 01: Opt-in Dark Field (Derived with merchant --quynt-brand) ── */
+    /* ── Skin 01: Opt-in Dark Field ── */
     body.skin-dark .quynt-overlay .quynt-container {
       background: #0D1A15 !important;
       color: #E9EDE6 !important;
@@ -223,28 +222,43 @@
     body.skin-dark .quynt-overlay .quynt-chat {
       background: #0D1A15 !important;
     }
-    body.skin-dark .quynt-overlay .quynt-msg-ai .quynt-msg-bubble,
+    body.skin-dark .quynt-overlay .quynt-msg-ai .quynt-msg__bubble,
     body.skin-dark .quynt-overlay .quynt-product-card,
-    body.skin-dark .quynt-overlay .quynt-lead-card {
+    body.skin-dark .quynt-overlay .quynt-lead {
       background: #152420 !important;
       border-color: #2C3F38 !important;
       color: #E9EDE6 !important;
     }
     body.skin-dark .quynt-overlay .quynt-product-card__title,
-    body.skin-dark .quynt-overlay .quynt-product-card__price {
+    body.skin-dark .quynt-overlay .quynt-product-card__title-link,
+    body.skin-dark .quynt-overlay .quynt-product-card__price,
+    body.skin-dark .quynt-overlay .quynt-lead__title,
+    body.skin-dark .quynt-overlay .quynt-lead__label {
       color: #E9EDE6 !important;
     }
-    body.skin-dark .quynt-overlay .quynt-product-card__meta,
-    body.skin-dark .quynt-overlay .quynt-sources,
+    body.skin-dark .quynt-overlay .quynt-product-card__btn--view {
+      color: #D7E0D8 !important;
+      border-color: #3D544B !important;
+    }
+    body.skin-dark .quynt-overlay .quynt-src,
+    body.skin-dark .quynt-overlay .quynt-src__item,
+    body.skin-dark .quynt-overlay .quynt-lead__sub,
+    body.skin-dark .quynt-overlay .quynt-lead__privacy,
+    body.skin-dark .quynt-overlay .quynt-lead__skip,
     body.skin-dark .quynt-overlay .quynt-footer,
     body.skin-dark .quynt-overlay .quynt-footer a {
       color: #B7C4B9 !important;
     }
-    body.skin-dark .quynt-overlay .quynt-suggestion,
-    body.skin-dark .quynt-overlay .quynt-offer__chip {
+    body.skin-dark .quynt-overlay .quynt-suggestions__chip,
+    body.skin-dark .quynt-overlay .quynt-offer__chip,
+    body.skin-dark .quynt-overlay .quynt-product-card__option {
       background: #152420 !important;
-      border-color: #3D544B !important;
-      color: #E9EDE6 !important;
+      border-color: var(--quynt-dark-accent, #F2703A) !important;
+      color: var(--quynt-dark-accent, #F2703A) !important;
+    }
+    body.skin-dark .quynt-overlay .quynt-suggestions__chip:hover,
+    body.skin-dark .quynt-overlay .quynt-offer__chip:hover {
+      background: rgba(255, 255, 255, 0.08) !important;
     }
     body.skin-dark .quynt-overlay .quynt-input-area {
       background: #152420 !important;
@@ -258,10 +272,15 @@
     body.skin-dark .quynt-overlay .quynt-input::placeholder {
       color: #97A699 !important;
     }
-    body.skin-dark .quynt-overlay .quynt-lead-card input {
+    body.skin-dark .quynt-overlay .quynt-lead__in {
       background: #0D1A15 !important;
       border-color: #2C3F38 !important;
       color: #E9EDE6 !important;
+    }
+    body.skin-dark .quynt-overlay .quynt-lead__channel-block--phone {
+      background: #1E2F29 !important;
+      border-color: #3D544B !important;
+      color: var(--quynt-dark-accent, #F2703A) !important;
     }
 
     /* ── Skin 02: Clear Glass (Scoped ONLY to desktop compact product-page card, 1 blur layer, >=85% solid text surfaces) ── */
@@ -273,42 +292,61 @@
         border: 1px solid rgba(255, 255, 255, 0.85) !important;
       }
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-container {
-        background: rgba(13, 26, 21, 0.74) !important;
+        background: rgba(13, 26, 21, 0.78) !important;
         border-color: rgba(255, 255, 255, 0.24) !important;
         color: #E9EDE6 !important;
       }
       body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-chat {
         background: transparent !important;
       }
-      /* Text surfaces >= 85% solid for guaranteed >= 4.5:1 AA contrast */
-      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-msg-ai .quynt-msg-bubble,
+      /* Text surfaces >= 88% solid for guaranteed >= 4.5:1 AA contrast */
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-msg-ai .quynt-msg__bubble,
       body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-product-card,
       body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-input-area,
-      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-lead-card {
-        background: rgba(255, 255, 255, 0.88) !important;
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-lead {
+        background: rgba(255, 255, 255, 0.90) !important;
         color: #12140F !important;
       }
-      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-msg-ai .quynt-msg-bubble,
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-suggestions__chip,
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-offer__chip {
+        background: rgba(255, 255, 255, 0.90) !important;
+      }
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-footer {
+        background: rgba(255, 255, 255, 0.88) !important;
+        color: #3D4438 !important;
+      }
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-msg-ai .quynt-msg__bubble,
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card,
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-input-area,
-      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead-card {
-        background: rgba(18, 30, 25, 0.88) !important;
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead {
+        background: rgba(18, 30, 25, 0.90) !important;
         border-color: rgba(255, 255, 255, 0.2) !important;
         color: #E9EDE6 !important;
       }
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card__title,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card__title-link,
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card__price,
-      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-footer,
-      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-footer a {
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card__btn--view,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__title,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__label {
         color: #E9EDE6 !important;
       }
-      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-suggestion {
-        background: rgba(18, 30, 25, 0.9) !important;
-        border-color: rgba(255, 255, 255, 0.35) !important;
-        color: #E9EDE6 !important;
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-footer,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-footer a,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-src,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-src__item {
+        background: rgba(18, 30, 25, 0.90) !important;
+        color: #B7C4B9 !important;
+      }
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-suggestions__chip,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-offer__chip,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card__option {
+        background: rgba(18, 30, 25, 0.92) !important;
+        border-color: var(--quynt-dark-accent, #F2703A) !important;
+        color: var(--quynt-dark-accent, #F2703A) !important;
       }
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-input {
-        background: rgba(11, 18, 15, 0.92) !important;
+        background: rgba(11, 18, 15, 0.94) !important;
         color: #E9EDE6 !important;
         border-color: rgba(255, 255, 255, 0.22) !important;
       }
@@ -326,8 +364,9 @@
     body.skin-warm .quynt-overlay .quynt-chat {
       background: color-mix(in srgb, var(--quynt-brand, #C9460E) 7%, #EFF1EC) !important;
     }
-    body.skin-warm .quynt-overlay .quynt-msg-ai .quynt-msg-bubble,
-    body.skin-warm .quynt-overlay .quynt-product-card {
+    body.skin-warm .quynt-overlay .quynt-msg-ai .quynt-msg__bubble,
+    body.skin-warm .quynt-overlay .quynt-product-card,
+    body.skin-warm .quynt-overlay .quynt-lead {
       background: #FFFFFF !important;
       border-color: color-mix(in srgb, var(--quynt-brand, #C9460E) 22%, #C9CFC2) !important;
     }
@@ -378,7 +417,7 @@
     </div>
   </header>
 
-  <main class="store-page" data-hollou-product="1">
+  <main class="store-page" id="storePage">
     <div class="store-nav">
       <div class="store-name" id="storeTitle">DECORTEL STUDIO</div>
       <div class="store-meta" id="storeMeta">Indian Retail · ₹ INR · +91 98765 43210</div>
@@ -410,7 +449,11 @@
     (function () {
       var P = window.__DEMO_PARAMS;
 
-      // Inline SVG data-URI product images (zero external network calls)
+      // Mark product page ONLY when layout === "compact", so Centred Modal ("overlay") actually opens Centred Modal
+      if (P.layout === "compact") {
+        document.getElementById("storePage").setAttribute("data-hollou-product", "1");
+      }
+
       function svgImg(label, bg, fg) {
         var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240">' +
           '<rect width="320" height="240" fill="' + bg + '"/>' +
@@ -445,7 +488,7 @@
           headline: "Marine & Industrial Hardware",
           sub: "Shopify store (Add to Cart enabled) with Navy brand colour #1E3A5F.",
           greeting: "Hello! Ask about specs, compatibility, or warranty coverage.",
-          suggestions: ["Cordless drills under ₹10,000", "Show all 6 tools", "Warranty policy", "Custom bulk order"],
+          suggestions: ["Cordless drills under ₹10,000", "Show all 6 tools", "Warranty policy", "Bulk order quote"],
           products: [
             { id: "nav-1", shopify_variant_id: "101", title: "20V Brushless Drill", price: 7499, currency: "INR", url: "#drill", image_url: svgImg("20V Drill", "#E2E8F0", "#1E3A5F") },
             { id: "nav-2", shopify_variant_id: "102", title: "Compact Impact Driver", price: 9250, currency: "INR", url: "#impact", image_url: svgImg("Impact Kit", "#CBD5E1", "#0F172A") },
@@ -462,7 +505,7 @@
           headline: "Cold-Pressed Skincare & Apothecary",
           sub: "WooCommerce store (Add to Cart enabled) with Teal brand colour #0F766E.",
           greeting: "Hi! Ask about ingredients, skin types, or shipping.",
-          suggestions: ["Cleansers under ₹2,000", "Show all 6 skincare picks", "Shipping policy", "Wholesale inquiry"],
+          suggestions: ["Cleansers under ₹2,000", "Show all 6 skincare picks", "Shipping policy", "Bulk order quote"],
           products: [
             { id: "tea-1", woocommerce_product_id: 201, title: "Kumkumadi Face Oil", price: 1850, currency: "INR", url: "#oil", image_url: svgImg("Face Oil", "#CCFBF1", "#0F766E") },
             { id: "tea-2", woocommerce_product_id: 202, title: "Vetiver Gel Cleanser", price: 1199, currency: "INR", url: "#gel", image_url: svgImg("Gel Cleanser", "#E6FFFA", "#115E59") },
@@ -479,7 +522,7 @@
           headline: "Portable Solar & Camping Gear",
           sub: "Shopify store with Amber/Gold brand colour #B45309.",
           greeting: "Hey there! Ask about wattages, battery capacity, or solar panels.",
-          suggestions: ["Panels under ₹15,000", "Show all 6 gear picks", "Warranty policy", "Custom fleet order"],
+          suggestions: ["Panels under ₹15,000", "Show all 6 gear picks", "Warranty policy", "Bulk order quote"],
           products: [
             { id: "yel-1", shopify_variant_id: "301", title: "100W Folding Solar Panel", price: 12999, currency: "INR", url: "#panel", image_url: svgImg("100W Solar", "#FEF3C7", "#B45309") },
             { id: "yel-2", shopify_variant_id: "302", title: "300Wh Power Station", price: 19499, currency: "INR", url: "#station", image_url: svgImg("300Wh Pack", "#FDE68A", "#92400E") },
@@ -496,12 +539,45 @@
           headline: "Cold-Chain Freight & Warehousing",
           sub: "Services store (no product cards) with Near-Black brand #141714.",
           greeting: "Welcome! Ask about service lanes, SLA tiers, or request a callback.",
-          suggestions: ["Bengaluru to Delhi lanes", "Temperature monitoring", "Talk to the team"],
+          suggestions: ["Bengaluru to Delhi lanes", "Temperature monitoring", "Bulk order quote"],
           products: []
         }
       };
 
       var store = STORES[P.store] || STORES.decortel;
+
+      // Color math for dark-mode brand accent contrast (>= 5.0:1 against #152420)
+      function hexToRgb(hex) {
+        var h = hex.replace("#", "");
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      }
+      function lum(rgb) {
+        var a = rgb.map(function (v) {
+          v /= 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+      }
+      function ratio(c1, c2) {
+        var l1 = lum(c1), l2 = lum(c2);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      }
+      function lightAccentForDarkBg(brandHex) {
+        var base = hexToRgb(brandHex);
+        var darkBg = [21, 36, 32]; // #152420
+        for (var t = 0; t <= 1.0; t += 0.05) {
+          var mixed = [
+            Math.round(base[0] + (255 - base[0]) * t),
+            Math.round(base[1] + (255 - base[1]) * t),
+            Math.round(base[2] + (255 - base[2]) * t)
+          ];
+          if (ratio(mixed, darkBg) >= 5.2) {
+            return "rgb(" + mixed[0] + ", " + mixed[1] + ", " + mixed[2] + ")";
+          }
+        }
+        return "#E9EDE6";
+      }
+      document.documentElement.style.setProperty("--quynt-dark-accent", lightAccentForDarkBg(store.brand));
 
       // Apply initial page UI
       if (P.bg === "dark") document.body.classList.add("bg-dark");
@@ -512,7 +588,6 @@
       document.getElementById("bannerHeadline").textContent = store.headline;
       document.getElementById("bannerSub").textContent = store.sub;
 
-      // Set select values
       document.getElementById("selStore").value = P.store;
       document.getElementById("selLayout").value = P.layout;
       document.getElementById("selFooter").value = P.footer;
@@ -523,7 +598,6 @@
         bgBtn.classList.add("on");
       }
 
-      // Render store preview grid
       var grid = document.getElementById("storeGrid");
       if (store.products.length) {
         grid.innerHTML = store.products.slice(0, 4).map(function (item) {
@@ -534,7 +608,6 @@
         grid.innerHTML = '<div class="store-card"><h3>Services Storefront</h3><p style="font-size:12.5px;opacity:.75">No product cards rendered in chat for services businesses.</p></div>';
       }
 
-      // Update layout note
       function updateLayoutNote() {
         var isGlass = document.body.classList.contains("skin-clear-glass");
         var note = document.getElementById("layoutNote");
@@ -547,7 +620,6 @@
         }
       }
 
-      // Sync skin tabs
       document.querySelectorAll("#skinTabs .demo-tab").forEach(function (btn) {
         btn.classList.toggle("active", btn.dataset.skin === P.skin);
         btn.addEventListener("click", function () {
@@ -564,7 +636,6 @@
       });
       updateLayoutNote();
 
-      // Reload helper for config/layout/branch changes
       function reloadWith(k, v) {
         var next = new URLSearchParams(location.search);
         next.set(k, v);
@@ -583,50 +654,44 @@
         e.target.classList.toggle("on", dark);
       });
 
-      // Automated WCAG AA Contrast Checker
+      // Contrast checker using REAL .quynt-* class names
       function parseRgb(str) {
         var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(str || "");
         return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [255, 255, 255];
       }
-      function lum(rgb) {
-        var a = rgb.map(function (v) {
-          v /= 255;
-          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-        });
-        return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
-      }
-      function ratio(c1, c2) {
-        var l1 = lum(c1), l2 = lum(c2);
-        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-      }
-      document.getElementById("btnContrast").addEventListener("click", function () {
+      function measureContrast() {
         var out = document.getElementById("contrastOut");
-        var bubble = document.querySelector(".quynt-msg-ai .quynt-msg-bubble");
-        var chip = document.querySelector(".quynt-suggestion");
+        var bubble = document.querySelector(".quynt-msg-ai .quynt-msg__bubble");
+        var chip = document.querySelector(".quynt-suggestions__chip");
         var footer = document.querySelector(".quynt-footer");
-        if (!bubble) {
+        var container = document.querySelector(".quynt-container");
+        if (!bubble || !container) {
           out.innerHTML = '<span class="audit-warn">Open the chat widget first to measure rendered contrast.</span>';
           return;
         }
+        var cBgFallback = getComputedStyle(container).backgroundColor;
         var bStyle = getComputedStyle(bubble);
-        var bRatio = ratio(parseRgb(bStyle.color), parseRgb(bStyle.backgroundColor));
-        var parts = ["Bot bubble text: <strong>" + bRatio.toFixed(2) + ":1</strong> " + (bRatio >= 4.5 ? '<span class="audit-pass">PASS AA</span>' : '<span class="audit-warn">FAIL</span>')];
+        var bBg = bStyle.backgroundColor === "rgba(0, 0, 0, 0)" ? cBgFallback : bStyle.backgroundColor;
+        var bRatio = ratio(parseRgb(bStyle.color), parseRgb(bBg));
+        var parts = ["Bot bubble: <strong>" + bRatio.toFixed(2) + ":1</strong> " + (bRatio >= 4.5 ? '<span class="audit-pass">PASS AA</span>' : '<span class="audit-warn">FAIL</span>')];
         if (chip) {
-          var cStyle = getComputedStyle(chip);
-          var cBg = cStyle.backgroundColor === "rgba(0, 0, 0, 0)" ? getComputedStyle(document.querySelector(".quynt-container")).backgroundColor : cStyle.backgroundColor;
-          var cRatio = ratio(parseRgb(cStyle.color), parseRgb(cBg));
-          parts.push("Chip text: <strong>" + cRatio.toFixed(2) + ":1</strong> " + (cRatio >= 4.5 ? '<span class="audit-pass">PASS AA</span>' : '<span class="audit-warn">FAIL</span>'));
+          var chStyle = getComputedStyle(chip);
+          var chBg = chStyle.backgroundColor === "rgba(0, 0, 0, 0)" ? cBgFallback : chStyle.backgroundColor;
+          var chRatio = ratio(parseRgb(chStyle.color), parseRgb(chBg));
+          parts.push("Chip: <strong>" + chRatio.toFixed(2) + ":1</strong> " + (chRatio >= 4.5 ? '<span class="audit-pass">PASS AA</span>' : '<span class="audit-warn">FAIL</span>'));
         }
         if (footer) {
           var fStyle = getComputedStyle(footer);
-          var fBg = getComputedStyle(document.querySelector(".quynt-container")).backgroundColor;
+          var fBg = fStyle.backgroundColor === "rgba(0, 0, 0, 0)" ? cBgFallback : fStyle.backgroundColor;
           var fRatio = ratio(parseRgb(fStyle.color), parseRgb(fBg));
-          parts.push("Footer text: <strong>" + fRatio.toFixed(2) + ":1</strong> " + (fRatio >= 4.5 ? '<span class="audit-pass">PASS AA</span>' : '<span class="audit-warn">FAIL</span>'));
+          parts.push("Footer: <strong>" + fRatio.toFixed(2) + ":1</strong> " + (fRatio >= 4.5 ? '<span class="audit-pass">PASS AA</span>' : '<span class="audit-warn">FAIL</span>'));
         }
         out.innerHTML = parts.join(" &nbsp;|&nbsp; ");
-      });
+      }
+      document.getElementById("btnContrast").addEventListener("click", measureContrast);
 
-      // ── Stub window.fetch for ai-buyer-agent.js (0 model credits, 100% offline-safe) ──
+      // ── Stub window.fetch for ai-buyer-agent.js ──
+      var msgSeq = 0;
       var realFetch = window.fetch ? window.fetch.bind(window) : null;
       window.fetch = function (url, init) {
         var s = String(url || "");
@@ -647,7 +712,7 @@
             lead_capture: true,
             lead_capture_after_turns: 2,
             panel_layout: P.layout === "docked" ? "docked" : "overlay",
-            launcher_style: "face",
+            launcher_style: "peek",
             show_powered_by: true,
             pool_badge: P.footer === "free" ? { signup_url: "https://hollou.ai/start", report_url: "https://hollou.ai/report" } : null,
             whatsapp_number: "+91 98765 43210",
@@ -666,7 +731,8 @@
           var replyText = "Here are matching options from " + store.name + "'s catalog:";
           var prods = store.products.slice(0, 3);
           var sources = [];
-          var forceLead = false;
+          var contactCta = null;
+          var informational = false;
 
           if (q.indexOf("6") !== -1 || q.indexOf("all") !== -1 || q.indexOf("list") !== -1) {
             replyText = "Here are 6 options from " + store.name + "'s catalog:";
@@ -674,15 +740,17 @@
           } else if (q.indexOf("policy") !== -1 || q.indexOf("warranty") !== -1 || q.indexOf("return") !== -1 || q.indexOf("shipping") !== -1) {
             replyText = store.name + " offers a 30-day return window on unused items and standard manufacturer warranty support. Reach our team on +91 98765 43210 for assistance.";
             prods = [];
-            sources = [{ title: "Store Policies", url: "#policies" }];
+            informational = true;
+            sources = [{ label: "Store Policies", url: "https://hollou.ai/terms" }];
           } else if (q.indexOf("bulk") !== -1 || q.indexOf("custom") !== -1 || q.indexOf("quote") !== -1 || q.indexOf("talk") !== -1) {
             replyText = "Custom bulk quotes are handled directly by our team. Share your contact details below and we will follow up.";
             prods = [];
-            forceLead = true;
+            contactCta = { reason: "asked", label: "Talk to the team" };
           } else if (store.cartMode === "services") {
             replyText = store.name + " operates daily temperature-controlled lanes between Bengaluru, Mumbai, and Delhi with live telemetry.";
             prods = [];
-            sources = [{ title: "Service Lanes", url: "#lanes" }];
+            informational = true;
+            sources = [{ label: "Service Lanes", url: "https://hollou.ai/product" }];
           }
 
           var encoder = new TextEncoder();
@@ -694,15 +762,17 @@
                 if (idx < chunks.length) {
                   var piece = (idx === 0 ? "" : " ") + chunks[idx++];
                   controller.enqueue(encoder.encode("data: " + JSON.stringify({ text: piece }) + "\n\n"));
-                  setTimeout(pushNext, 18);
+                  setTimeout(pushNext, 16);
                 } else {
                   controller.enqueue(encoder.encode("data: " + JSON.stringify({
                     done: true,
+                    conversation_id: "demo-conv-1",
+                    message_id: "demo-msg-" + (++msgSeq),
                     products: prods,
                     suggested_questions: store.suggestions,
                     sources: sources,
-                    informational: prods.length === 0 && !forceLead,
-                    contact_cta: forceLead ? { reason: "unanswered", label: "Talk to the team" } : null
+                    informational: informational,
+                    contact_cta: contactCta
                   }) + "\n\n"));
                   controller.close();
                 }
@@ -727,7 +797,6 @@
         }));
       };
 
-      // Dynamically inject the real production widget script
       var wScript = document.createElement("script");
       wScript.src = P.branch === "dev" ? "./ai-buyer-agent.dev.js" : "./ai-buyer-agent.pool.js";
       wScript.setAttribute("data-merchant", "demo-" + P.store);

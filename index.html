@@ -233,32 +233,54 @@
     body.skin-dark .quynt-overlay .quynt-product-card__title-link,
     body.skin-dark .quynt-overlay .quynt-product-card__price,
     body.skin-dark .quynt-overlay .quynt-lead__title,
-    body.skin-dark .quynt-overlay .quynt-lead__label {
+    body.skin-dark .quynt-overlay .quynt-lead__label,
+    body.skin-dark .quynt-overlay .quynt-lead__channel-label,
+    body.skin-dark .quynt-overlay .quynt-offer__lead {
       color: #E9EDE6 !important;
+    }
+    body.skin-dark .quynt-overlay .quynt-product-card__price-current {
+      color: var(--quynt-dark-accent, #F2703A) !important;
+    }
+    body.skin-dark .quynt-overlay .quynt-product-card__price-compare,
+    body.skin-dark .quynt-overlay .quynt-products__count,
+    body.skin-dark .quynt-overlay .quynt-products__addall-note,
+    body.skin-dark .quynt-overlay .quynt-feedback,
+    body.skin-dark .quynt-overlay .quynt-feedback__label,
+    body.skin-dark .quynt-overlay .quynt-feedback__btn {
+      color: #B7C4B9 !important;
+    }
+    body.skin-dark .quynt-overlay .quynt-offer__box {
+      background: #152420 !important;
+      border-color: #2C3F38 !important;
     }
     body.skin-dark .quynt-overlay .quynt-product-card__btn--view {
       color: #D7E0D8 !important;
       border-color: #3D544B !important;
     }
     body.skin-dark .quynt-overlay .quynt-src,
+    body.skin-dark .quynt-overlay .quynt-src__lead,
     body.skin-dark .quynt-overlay .quynt-src__item,
     body.skin-dark .quynt-overlay .quynt-lead__sub,
     body.skin-dark .quynt-overlay .quynt-lead__privacy,
     body.skin-dark .quynt-overlay .quynt-lead__skip,
+    body.skin-dark .quynt-overlay .quynt-lead__consent,
     body.skin-dark .quynt-overlay .quynt-footer,
     body.skin-dark .quynt-overlay .quynt-footer a {
       color: #B7C4B9 !important;
     }
-    body.skin-dark .quynt-overlay .quynt-suggestions__chip,
-    body.skin-dark .quynt-overlay .quynt-offer__chip,
-    body.skin-dark .quynt-overlay .quynt-product-card__option {
+    html body.skin-dark .quynt-overlay .quynt-suggestions__chip,
+    html body.skin-dark .quynt-overlay .quynt-offer__chip,
+    html body.skin-dark .quynt-overlay .quynt-product-card__option,
+    html body.skin-dark .quynt-overlay .quynt-products__addall {
       background: #152420 !important;
       border-color: var(--quynt-dark-accent, #F2703A) !important;
       color: var(--quynt-dark-accent, #F2703A) !important;
     }
-    body.skin-dark .quynt-overlay .quynt-suggestions__chip:hover,
-    body.skin-dark .quynt-overlay .quynt-offer__chip:hover {
-      background: rgba(255, 255, 255, 0.08) !important;
+    html body.skin-dark .quynt-overlay .quynt-suggestions__chip:hover,
+    html body.skin-dark .quynt-overlay .quynt-offer__chip:hover,
+    html body.skin-dark .quynt-overlay .quynt-products__addall:hover:not(:disabled) {
+      background: #233830 !important;
+      color: #FFFFFF !important;
     }
     body.skin-dark .quynt-overlay .quynt-input-area {
       background: #152420 !important;
@@ -282,6 +304,14 @@
       border-color: #3D544B !important;
       color: var(--quynt-dark-accent, #F2703A) !important;
     }
+    body.skin-dark .quynt-overlay .quynt-lead__channel-block--whatsapp {
+      background: #143326 !important;
+      border-color: #2E6F51 !important;
+      color: #86EFAC !important;
+    }
+    body.skin-dark .quynt-overlay .quynt-lead__channel-block--whatsapp .quynt-lead__channel-label {
+      color: #86EFAC !important;
+    }
 
     /* ── Skin 02: Clear Glass (Scoped ONLY to desktop compact product-page card, 1 blur layer, >=85% solid text surfaces) ── */
     @media (min-width: 641px) and (min-height: 401px) {
@@ -303,13 +333,25 @@
       body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-msg-ai .quynt-msg__bubble,
       body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-product-card,
       body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-input-area,
-      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-lead {
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-lead,
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-offer__box {
         background: rgba(255, 255, 255, 0.90) !important;
         color: #12140F !important;
       }
-      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-suggestions__chip,
-      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-offer__chip {
+      html body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-suggestions__chip,
+      html body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-offer__chip,
+      html body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-products__addall {
         background: rgba(255, 255, 255, 0.90) !important;
+      }
+      html body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-suggestions__chip:hover,
+      html body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-offer__chip:hover,
+      html body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-products__addall:hover:not(:disabled) {
+        background: var(--quynt-brand) !important;
+        border-color: var(--quynt-brand) !important;
+        color: var(--quynt-on-brand) !important;
+      }
+      body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-products__count {
+        color: #2D3329 !important;
       }
       body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-footer {
         background: rgba(255, 255, 255, 0.88) !important;
@@ -318,7 +360,8 @@
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-msg-ai .quynt-msg__bubble,
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card,
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-input-area,
-      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead {
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-offer__box {
         background: rgba(18, 30, 25, 0.90) !important;
         border-color: rgba(255, 255, 255, 0.2) !important;
         color: #E9EDE6 !important;
@@ -328,27 +371,60 @@
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card__price,
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card__btn--view,
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__title,
-      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__label {
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__label,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__channel-label,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-offer__lead {
         color: #E9EDE6 !important;
+      }
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card__price-current {
+        color: var(--quynt-dark-accent, #F2703A) !important;
+      }
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card__price-compare,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-products__count,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-products__addall-note,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-feedback,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-feedback__label,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-feedback__btn,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__sub,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__privacy,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__skip,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__consent {
+        color: #C7D4C9 !important;
       }
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-footer,
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-footer a,
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-src,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-src__lead,
       body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-src__item {
         background: rgba(18, 30, 25, 0.90) !important;
         color: #B7C4B9 !important;
       }
-      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-suggestions__chip,
-      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-offer__chip,
-      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card__option {
+      html body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-suggestions__chip,
+      html body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-offer__chip,
+      html body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-product-card__option,
+      html body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-products__addall {
         background: rgba(18, 30, 25, 0.92) !important;
         border-color: var(--quynt-dark-accent, #F2703A) !important;
         color: var(--quynt-dark-accent, #F2703A) !important;
       }
-      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-input {
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-input,
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__in {
         background: rgba(11, 18, 15, 0.94) !important;
         color: #E9EDE6 !important;
         border-color: rgba(255, 255, 255, 0.22) !important;
+      }
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__channel-block--phone {
+        background: rgba(24, 40, 34, 0.94) !important;
+        border-color: rgba(255, 255, 255, 0.22) !important;
+        color: var(--quynt-dark-accent, #F2703A) !important;
+      }
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__channel-block--whatsapp {
+        background: rgba(20, 51, 38, 0.94) !important;
+        border-color: #2E6F51 !important;
+        color: #86EFAC !important;
+      }
+      body.skin-clear-glass.bg-dark .quynt-overlay.quynt-overlay--compact .quynt-lead__channel-block--whatsapp .quynt-lead__channel-label {
+        color: #86EFAC !important;
       }
       @media (prefers-reduced-transparency: reduce) {
         body.skin-clear-glass .quynt-overlay.quynt-overlay--compact .quynt-container {
@@ -654,39 +730,142 @@
         e.target.classList.toggle("on", dark);
       });
 
-      // Contrast checker using REAL .quynt-* class names
-      function parseRgb(str) {
-        var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(str || "");
-        return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [255, 255, 255];
+      // Contrast checker using REAL .quynt-* class names + alpha compositing over ancestor layers
+      function parseRgba(str) {
+        if (!str || str === "transparent") return [0, 0, 0, 0];
+        var m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,/\s]+([\d.]+))?\s*\)/i.exec(str);
+        if (!m) return [255, 255, 255, 1];
+        return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] !== undefined ? Number(m[4]) : 1];
+      }
+      function blendOver(fg, bg) {
+        var a = fg[3];
+        if (a >= 1) return [fg[0], fg[1], fg[2]];
+        if (a <= 0) return [bg[0], bg[1], bg[2]];
+        return [
+          fg[0] * a + bg[0] * (1 - a),
+          fg[1] * a + bg[1] * (1 - a),
+          fg[2] * a + bg[2] * (1 - a)
+        ];
+      }
+      function parseGradientStops(bgImg) {
+        if (!bgImg || bgImg === "none" || bgImg.indexOf("gradient(") === -1) return [];
+        var stops = [];
+        var re = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,/\s]+([\d.]+))?\s*\)/gi;
+        var m;
+        while ((m = re.exec(bgImg)) !== null) {
+          stops.push([Number(m[1]), Number(m[2]), Number(m[3]), m[4] !== undefined ? Number(m[4]) : 1]);
+        }
+        return stops;
+      }
+      function getEffectiveBgs(el) {
+        var layers = [];
+        var gradStops = null;
+        var cur = el;
+        while (cur && cur.nodeType === 1) {
+          var cs = getComputedStyle(cur);
+          var op = parseFloat(cs.opacity);
+          var mul = !isNaN(op) && op < 1 ? op : 1;
+          var stops = parseGradientStops(cs.backgroundImage);
+          if (stops.length && !gradStops) {
+            gradStops = { index: layers.length, stops: stops.map(function (s) { return [s[0], s[1], s[2], s[3] * mul]; }) };
+          }
+          var rgba = parseRgba(cs.backgroundColor);
+          rgba[3] = rgba[3] * mul;
+          if (rgba[3] > 0) layers.push(rgba);
+          cur = cur.parentElement;
+        }
+        if (!gradStops) {
+          var acc = [255, 255, 255];
+          for (var i = layers.length - 1; i >= 0; i--) acc = blendOver(layers[i], acc);
+          return [acc];
+        }
+        return gradStops.stops.map(function (stop) {
+          var acc = [255, 255, 255];
+          for (var i = layers.length - 1; i >= 0; i--) {
+            if (i === gradStops.index - 1) acc = blendOver(stop, acc);
+            acc = blendOver(layers[i], acc);
+          }
+          if (gradStops.index === 0) acc = blendOver(stop, acc);
+          return acc;
+        });
+      }
+      function getEffectiveOpacity(el) {
+        var op = 1;
+        var cur = el;
+        while (cur && cur.nodeType === 1) {
+          var o = parseFloat(getComputedStyle(cur).opacity);
+          if (!isNaN(o)) op *= o;
+          cur = cur.parentElement;
+        }
+        return op;
+      }
+      function hasDirectVisibleText(el) {
+        for (var i = 0; i < el.childNodes.length; i++) {
+          var n = el.childNodes[i];
+          if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim().length > 0) return true;
+        }
+        return false;
+      }
+      function isElementVisible(el) {
+        var cur = el;
+        while (cur && cur.nodeType === 1) {
+          if (cur.hasAttribute("hidden")) return false;
+          var cs = getComputedStyle(cur);
+          if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) === 0) return false;
+          if (cur.classList.contains("quynt-sr-only")) return false;
+          cur = cur.parentElement;
+        }
+        var r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
       }
       function measureContrast() {
         var out = document.getElementById("contrastOut");
-        var bubble = document.querySelector(".quynt-msg-ai .quynt-msg__bubble");
-        var chip = document.querySelector(".quynt-suggestions__chip");
-        var footer = document.querySelector(".quynt-footer");
-        var container = document.querySelector(".quynt-container");
-        if (!bubble || !container) {
+        var overlay = document.querySelector(".quynt-overlay.quynt-overlay--open");
+        if (!overlay) {
           out.innerHTML = '<span class="audit-warn">Open the chat widget first to measure rendered contrast.</span>';
           return;
         }
-        var cBgFallback = getComputedStyle(container).backgroundColor;
-        var bStyle = getComputedStyle(bubble);
-        var bBg = bStyle.backgroundColor === "rgba(0, 0, 0, 0)" ? cBgFallback : bStyle.backgroundColor;
-        var bRatio = ratio(parseRgb(bStyle.color), parseRgb(bBg));
-        var parts = ["Bot bubble: <strong>" + bRatio.toFixed(2) + ":1</strong> " + (bRatio >= 4.5 ? '<span class="audit-pass">PASS AA</span>' : '<span class="audit-warn">FAIL</span>')];
-        if (chip) {
-          var chStyle = getComputedStyle(chip);
-          var chBg = chStyle.backgroundColor === "rgba(0, 0, 0, 0)" ? cBgFallback : chStyle.backgroundColor;
-          var chRatio = ratio(parseRgb(chStyle.color), parseRgb(chBg));
-          parts.push("Chip: <strong>" + chRatio.toFixed(2) + ":1</strong> " + (chRatio >= 4.5 ? '<span class="audit-pass">PASS AA</span>' : '<span class="audit-warn">FAIL</span>'));
+        var checked = [];
+        var allEls = overlay.querySelectorAll("*");
+        for (var i = 0; i < allEls.length; i++) {
+          var el = allEls[i];
+          if (!isElementVisible(el)) continue;
+          var isInput = el.tagName === "INPUT" || el.tagName === "TEXTAREA";
+          if (!hasDirectVisibleText(el) && !(isInput && el.value)) continue;
+          var cs = getComputedStyle(el);
+          var fg = parseRgba(cs.color);
+          fg[3] = fg[3] * getEffectiveOpacity(el);
+          var bgs = getEffectiveBgs(el);
+          var cr = Infinity;
+          for (var b = 0; b < bgs.length; b++) {
+            var blendedFg = blendOver(fg, bgs[b]);
+            var r = ratio(blendedFg, bgs[b]);
+            if (r < cr) cr = r;
+          }
+          var label = (el.className && typeof el.className === "string")
+            ? "." + el.className.trim().split(/\s+/)[0]
+            : el.tagName.toLowerCase();
+          var sample = (isInput ? el.value : el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 32);
+          checked.push({ label: label, sample: sample, ratio: cr });
         }
-        if (footer) {
-          var fStyle = getComputedStyle(footer);
-          var fBg = fStyle.backgroundColor === "rgba(0, 0, 0, 0)" ? cBgFallback : fStyle.backgroundColor;
-          var fRatio = ratio(parseRgb(fStyle.color), parseRgb(fBg));
-          parts.push("Footer: <strong>" + fRatio.toFixed(2) + ":1</strong> " + (fRatio >= 4.5 ? '<span class="audit-pass">PASS AA</span>' : '<span class="audit-warn">FAIL</span>'));
+        if (!checked.length) {
+          out.innerHTML = '<span class="audit-warn">No visible text elements found inside the widget.</span>';
+          return;
         }
-        out.innerHTML = parts.join(" &nbsp;|&nbsp; ");
+        var fails = checked.filter(function (x) { return x.ratio < 4.5; });
+        var minItem = checked.reduce(function (a, b) { return a.ratio <= b.ratio ? a : b; });
+        var summary = "Checked <strong>" + checked.length + "</strong> text elements · Lowest: <strong>" +
+          minItem.ratio.toFixed(2) + ":1</strong> (<code>" + minItem.label + "</code>) · ";
+        if (fails.length === 0) {
+          summary += '<span class="audit-pass">ALL PASS AA (&ge;4.5:1)</span>';
+        } else {
+          var failList = fails.slice(0, 6).map(function (f) {
+            return "<code>" + f.label + '</code> "' + f.sample + '" (' + f.ratio.toFixed(2) + ":1)";
+          }).join(", ");
+          summary += '<span class="audit-warn">' + fails.length + " FAIL:</span> " + failList;
+        }
+        out.innerHTML = summary;
+        window.__LAST_CONTRAST_REPORT = { total: checked.length, fails: fails, min: minItem, items: checked };
       }
       document.getElementById("btnContrast").addEventListener("click", measureContrast);
 

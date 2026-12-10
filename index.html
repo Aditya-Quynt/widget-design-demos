@@ -682,6 +682,11 @@
     }
 
     /* ── Skin 03: Merchant Warmth (Solid surfaces tinted with merchant's own --quynt-brand) ── */
+    body.skin-warm .quynt-overlay {
+      --quynt-text-secondary: #2B3027;
+      --quynt-text-muted: #2B3027;
+    }
+
     body.skin-warm .quynt-overlay .quynt-container,
     body.skin-warm .quynt-overlay .quynt-chat {
       background: color-mix(in srgb, var(--quynt-brand, #C9460E) 7%, #EFF1EC) !important;
@@ -700,6 +705,31 @@
     body.skin-warm .quynt-overlay .quynt-lead {
       background: #FFFFFF !important;
       border-color: color-mix(in srgb, var(--quynt-brand, #C9460E) 22%, #C9CFC2) !important;
+    }
+
+    html body.skin-warm .quynt-overlay .quynt-suggestions__chip,
+    html body.skin-warm .quynt-overlay .quynt-offer__chip,
+    html body.skin-warm .quynt-overlay .quynt-products__addall {
+      background-color: #FFFFFF !important;
+    }
+
+    html body.skin-warm .quynt-overlay .quynt-suggestions__chip:hover,
+    html body.skin-warm .quynt-overlay .quynt-offer__chip:hover,
+    html body.skin-warm .quynt-overlay .quynt-products__addall:hover:not(:disabled) {
+      background-color: var(--quynt-brand) !important;
+      border-color: var(--quynt-brand) !important;
+      color: var(--quynt-on-brand) !important;
+    }
+
+    body.skin-warm .quynt-overlay .quynt-compare__header {
+      background: rgba(255, 255, 255, 0.88) !important;
+      padding: 6px 10px !important;
+      border-radius: 6px !important;
+    }
+
+    body.skin-warm .quynt-overlay .quynt-footer,
+    body.skin-warm .quynt-overlay .quynt-footer a {
+      color: #2B3027 !important;
     }
   </style>
 </head>
@@ -991,6 +1021,15 @@
       // Contrast checker using REAL .quynt-* class names + alpha compositing over ancestor layers
       function parseRgba(str) {
         if (!str || str === "transparent") return [0, 0, 0, 0];
+        var srgb = /color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\s*\)/i.exec(str);
+        if (srgb) {
+          return [
+            Math.round(Number(srgb[1]) * 255),
+            Math.round(Number(srgb[2]) * 255),
+            Math.round(Number(srgb[3]) * 255),
+            srgb[4] !== undefined ? Number(srgb[4]) : 1
+          ];
+        }
         var m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,/\s]+([\d.]+))?\s*\)/i.exec(str);
         if (!m) return [255, 255, 255, 1];
         return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] !== undefined ? Number(m[4]) : 1];
@@ -1150,6 +1189,7 @@
             lead_capture_after_turns: 2,
             panel_layout: P.layout === "docked" ? "docked" : "overlay",
             launcher_style: "peek",
+            widget_theme: P.skin === "skin-dark" ? "dark" : P.skin === "skin-clear-glass" ? "glass" : P.skin === "skin-warm" ? "warm" : "classic",
             show_powered_by: true,
             pool_badge: P.footer === "free" ? { signup_url: "https://hollou.ai/start", report_url: "https://hollou.ai/report" } : null,
             whatsapp_number: "+91 98765 43210",

@@ -803,15 +803,16 @@
     // brand is over 7:1 on black, so on a dark page the bubble itself reads.
     var rim = contrastRatio(rgb, white) < 3 ? toHex(mark) : '#FFFFFF';
     // Dark-mode accent (--quynt-dark-accent): lighten towards white until
-    // >= 5.2:1 against Dark Field's #152420 surface (chips, prices, links).
+    // >= 5.2:1 against Dark Field's #152420 surface (chips, prices, links, Send face).
     var darkBg = [21, 36, 32];
     var darkAccent = rgb.slice();
     for (i = 0; i <= 40 && contrastRatio(darkAccent, darkBg) < 5.2; i++) {
       var t = i / 40;
       darkAccent = rgb.map(function (v) { return v + (255 - v) * t; });
     }
+    var darkOnMark = contrastRatio(darkAccent, white) >= contrastRatio(darkAccent, black) ? '#FFFFFF' : '#000000';
     return { brand: toHex(rgb), onBrand: onBrand, text: toHex(text), mark: toHex(mark), onMark: onMark,
-      rim: rim, darkAccent: toHex(darkAccent) };
+      rim: rim, darkAccent: toHex(darkAccent), darkOnMark: darkOnMark };
   }
 
   /* Fallback symbols for the Intl-unavailable path. Keyed by the same codes
@@ -4415,6 +4416,12 @@ span.quynt-src__item { color: inherit; }
   background: #FFFFFF;
   border-color: color-mix(in srgb, var(--quynt-brand, #C9460E) 22%, #C9CFC2);
 }
+.quynt-overlay.quynt-theme-warm .quynt-src {
+  background: #FFFFFF;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--quynt-brand, #C9460E) 18%, #DDE2D6);
+}
 html body .quynt-overlay.quynt-theme-warm .quynt-suggestions__chip,
 html body .quynt-overlay.quynt-theme-warm .quynt-offer__chip,
 html body .quynt-overlay.quynt-theme-warm .quynt-products__addall {
@@ -4437,7 +4444,7 @@ html body .quynt-overlay.quynt-theme-warm .quynt-products__addall:hover:not(:dis
   color: #2B3027;
 }
 
-/* 2. Dark Field (opt-in): redefine --quynt-text* and --quynt-accent-text across all components */
+/* 2. Dark Field (opt-in): redefine --quynt-* tokens across all components */
 .quynt-overlay.quynt-theme-dark {
   --quynt-text: #E9EDE6;
   --quynt-text-primary: #E9EDE6;
@@ -4445,7 +4452,10 @@ html body .quynt-overlay.quynt-theme-warm .quynt-products__addall:hover:not(:dis
   --quynt-text-muted: #C7D4C9;
   --quynt-bg: #0D1A15;
   --quynt-white: #152420;
+  --quynt-surface: #152420;
   --quynt-border: #2C3F38;
+  --quynt-focus: #E9EDE6;
+  --quynt-danger: #FCA5A5;
 }
 .quynt-overlay.quynt-theme-dark .quynt-container {
   background: #0D1A15;
@@ -4462,6 +4472,19 @@ html body .quynt-overlay.quynt-theme-warm .quynt-products__addall:hover:not(:dis
   background: #152420;
   border-color: #2C3F38;
   color: #E9EDE6;
+}
+.quynt-overlay.quynt-theme-dark .quynt-header__cart-badge {
+  background: #B91C1C;
+  color: #FFFFFF;
+}
+.quynt-overlay.quynt-theme-dark .quynt-cart-item__img {
+  background: #0D1A15;
+}
+.quynt-overlay.quynt-theme-dark .quynt-cart-item__notice {
+  color: #FCA5A5;
+}
+.quynt-overlay.quynt-theme-dark .quynt-cart-item__remove:hover:not(:disabled) {
+  background: rgba(252, 165, 165, 0.14);
 }
 .quynt-overlay.quynt-theme-dark .quynt-msg-ai .quynt-msg__bubble strong {
   color: #E9EDE6;
@@ -4487,7 +4510,8 @@ html body .quynt-overlay.quynt-theme-warm .quynt-products__addall:hover:not(:dis
   background: #0D1A15;
 }
 .quynt-overlay.quynt-theme-dark .quynt-compare__title,
-.quynt-overlay.quynt-theme-dark .quynt-compare__spec-value {
+.quynt-overlay.quynt-theme-dark .quynt-compare__spec-value,
+.quynt-overlay.quynt-theme-dark .quynt-calc__title {
   color: #E9EDE6;
 }
 .quynt-overlay.quynt-theme-dark .quynt-compare__price {
@@ -4525,6 +4549,9 @@ html body .quynt-overlay.quynt-theme-warm .quynt-products__addall:hover:not(:dis
 .quynt-overlay.quynt-theme-dark .quynt-offer__lead {
   color: #E9EDE6;
 }
+.quynt-overlay.quynt-theme-dark .quynt-product-card__rating {
+  color: #FCD34D;
+}
 .quynt-overlay.quynt-theme-dark .quynt-lead__msg--err {
   color: #FCA5A5;
 }
@@ -4544,23 +4571,29 @@ html body .quynt-overlay.quynt-theme-warm .quynt-products__addall:hover:not(:dis
 .quynt-overlay.quynt-theme-dark .quynt-lead__privacy,
 .quynt-overlay.quynt-theme-dark .quynt-lead__skip,
 .quynt-overlay.quynt-theme-dark .quynt-lead__consent,
+.quynt-overlay.quynt-theme-dark .quynt-contact__paused-note,
+.quynt-overlay.quynt-theme-dark .quynt-notice,
 .quynt-overlay.quynt-theme-dark .quynt-footer,
 .quynt-overlay.quynt-theme-dark .quynt-footer a {
   color: #B7C4B9;
 }
 .quynt-overlay.quynt-theme-dark .quynt-product-card__btn--view,
-.quynt-overlay.quynt-theme-dark .quynt-stepper__btn,
 .quynt-overlay.quynt-theme-dark .quynt-stepper__qty {
   color: #E9EDE6;
   border-color: #3D544B;
 }
 html body .quynt-overlay.quynt-theme-dark .quynt-suggestions__chip,
 html body .quynt-overlay.quynt-theme-dark .quynt-offer__chip,
-html body .quynt-overlay.quynt-theme-dark .quynt-product-card__option,
+html body .quynt-overlay.quynt-theme-dark .quynt-product-card__option:not(.quynt-product-card__option--added),
 html body .quynt-overlay.quynt-theme-dark .quynt-products__addall {
   background: #152420;
   border-color: var(--quynt-dark-accent, #F2703A);
   color: var(--quynt-dark-accent, #F2703A);
+}
+html body .quynt-overlay.quynt-theme-dark .quynt-product-card__option--added {
+  background: #047857;
+  border-color: #6EE7B7;
+  color: #FFFFFF;
 }
 html body .quynt-overlay.quynt-theme-dark .quynt-suggestions__chip:hover,
 html body .quynt-overlay.quynt-theme-dark .quynt-offer__chip:hover,
@@ -4572,13 +4605,14 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
   background: #152420;
   border-top-color: #2C3F38;
 }
-.quynt-overlay.quynt-theme-dark .quynt-input,
-.quynt-overlay.quynt-theme-dark .quynt-lead__in {
+.quynt-overlay.quynt-theme-dark .quynt-input-area__field,
+.quynt-overlay.quynt-theme-dark .quynt-lead__in,
+.quynt-overlay.quynt-theme-dark .quynt-calc__f input {
   background: #0D1A15;
   border-color: #2C3F38;
   color: #E9EDE6;
 }
-.quynt-overlay.quynt-theme-dark .quynt-input::placeholder {
+.quynt-overlay.quynt-theme-dark .quynt-input-area__field::placeholder {
   color: #97A699;
 }
 .quynt-overlay.quynt-theme-dark .quynt-lead__channel-block--phone {
@@ -4604,7 +4638,10 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
     --quynt-text-muted: #C7D4C9;
     --quynt-bg: #0D1A15;
     --quynt-white: #152420;
+    --quynt-surface: #152420;
     --quynt-border: rgba(255, 255, 255, 0.2);
+    --quynt-focus: #E9EDE6;
+    --quynt-danger: #FCA5A5;
   }
   .quynt-overlay.quynt-theme-glass.quynt-overlay--compact .quynt-container {
     background: rgba(255, 255, 255, 0.72);
@@ -4661,6 +4698,19 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
     border-color: rgba(255, 255, 255, 0.2);
     color: #E9EDE6;
   }
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-header__cart-badge {
+    background: #B91C1C;
+    color: #FFFFFF;
+  }
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-cart-item__img {
+    background: rgba(11, 18, 15, 0.92);
+  }
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-cart-item__notice {
+    color: #FCA5A5;
+  }
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-cart-item__remove:hover:not(:disabled) {
+    background: rgba(252, 165, 165, 0.14);
+  }
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-msg-ai .quynt-msg__bubble strong {
     color: #E9EDE6;
   }
@@ -4685,7 +4735,8 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
     background: rgba(11, 18, 15, 0.92);
   }
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-compare__title,
-  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-compare__spec-value {
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-compare__spec-value,
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-calc__title {
     color: #E9EDE6;
   }
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-compare__price {
@@ -4723,12 +4774,16 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-product-card__stock,
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-product-card__note,
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-product-card__btn--view,
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-stepper__qty,
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-lead__title,
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-lead__label,
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-lead__channel-label,
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-lead__msg,
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-offer__lead {
     color: #E9EDE6;
+  }
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-product-card__rating {
+    color: #FCD34D;
   }
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-lead__msg--err {
     color: #FCA5A5;
@@ -4745,7 +4800,9 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-lead__sub,
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-lead__privacy,
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-lead__skip,
-  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-lead__consent {
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-lead__consent,
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-contact__paused-note,
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-notice {
     color: #C7D4C9;
   }
   .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-footer,
@@ -4758,11 +4815,16 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
   }
   html body .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-suggestions__chip,
   html body .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-offer__chip,
-  html body .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-product-card__option,
+  html body .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-product-card__option:not(.quynt-product-card__option--added),
   html body .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-products__addall {
     background: rgba(18, 30, 25, 0.92);
     border-color: var(--quynt-dark-accent, #F2703A);
     color: var(--quynt-dark-accent, #F2703A);
+  }
+  html body .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-product-card__option--added {
+    background: #047857;
+    border-color: #6EE7B7;
+    color: #FFFFFF;
   }
   html body .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-suggestions__chip:hover,
   html body .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-offer__chip:hover,
@@ -4770,8 +4832,9 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
     background: #233830;
     color: #FFFFFF;
   }
-  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-input,
-  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-lead__in {
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-input-area__field,
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-lead__in,
+  .quynt-overlay.quynt-theme-glass.quynt-theme-glass--dark.quynt-overlay--compact .quynt-calc__f input {
     background: rgba(11, 18, 15, 0.94);
     color: #E9EDE6;
     border-color: rgba(255, 255, 255, 0.22);
@@ -7693,7 +7756,7 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
       // The store's own reason, when it gave one, is shown too.
       if (err && err.storeMessage) cartNote(btn, err.storeMessage);
       btn.textContent = 'Try again';
-      btn.style.background = 'var(--quynt-danger)';
+      btn.style.background = (overlay.classList.contains('quynt-theme-dark') || overlay.classList.contains('quynt-theme-glass--dark')) ? '#B91C1C' : 'var(--quynt-danger)';
       btn.style.color = '#fff';
       say('Couldn’t add ' + lineTitle + ' to the cart. Try again.');
       restoreLater(btn, idleLabel, 1800, refocus);
@@ -11606,7 +11669,39 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
   // later config no longer sets (null, or absent) goes back to this, not to
   // whatever an earlier config on the same page had set (a fresh config
   // re-applied over a stale one, see applyFreshConfig).
-  var shippedConfig = null;
+  function parseHostColor(bg) {
+    if (!bg || bg === 'transparent') return null;
+    var ok = /oklch\(\s*([\d.]+%?)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:deg|rad|turn)?(?:\s*\/\s*([\d.]+%?))?\s*\)/i.exec(bg);
+    if (ok) {
+      var L = ok[1].indexOf('%') !== -1 ? parseFloat(ok[1]) / 100 : parseFloat(ok[1]);
+      var C = parseFloat(ok[2]);
+      var H = parseFloat(ok[3]) * Math.PI / 180;
+      var a = ok[4] ? (ok[4].indexOf('%') !== -1 ? parseFloat(ok[4]) / 100 : parseFloat(ok[4])) : 1;
+      var oa = C * Math.cos(H), ob = C * Math.sin(H);
+      var l_ = L + 0.3963377774 * oa + 0.2158037573 * ob;
+      var m_ = L - 0.1055613458 * oa - 0.0638541728 * ob;
+      var s_ = L - 0.0894841775 * oa - 1.2914855480 * ob;
+      var l3 = l_ * l_ * l_, m3 = m_ * m_ * m_, s3 = s_ * s_ * s_;
+      var toSrgb = function (c) {
+        c = Math.max(0, Math.min(1, c));
+        return Math.round(255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055));
+      };
+      return [
+        toSrgb(+4.0767416621 * l3 - 3.3077115913 * m3 + 0.2309699292 * s3),
+        toSrgb(-1.2684380046 * l3 + 2.6097574011 * m3 - 0.3413193965 * s3),
+        toSrgb(-0.0041960863 * l3 - 0.7034186147 * m3 + 1.7076147010 * s3),
+        a
+      ];
+    }
+    var srgb = /color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\s*\)/i.exec(bg);
+    if (srgb) {
+      return [Math.round(+srgb[1] * 255), Math.round(+srgb[2] * 255), Math.round(+srgb[3] * 255), srgb[4] !== undefined ? +srgb[4] : 1];
+    }
+    var m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,/\s]+([\d.]+))?\s*\)/i.exec(bg);
+    if (!m) return null;
+    return [+m[1], +m[2], +m[3], m[4] !== undefined ? +m[4] : 1];
+  }
+
   function isHostPageDark() {
     try {
       var layers = [document.body, document.documentElement];
@@ -11630,21 +11725,57 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
       var acc = [255, 255, 255];
       for (var i = layers.length - 1; i >= 0; i--) {
         if (!layers[i]) continue;
-        var bg = getComputedStyle(layers[i]).backgroundColor;
-        var m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,/\s]+([\d.]+))?\s*\)/i.exec(bg || '');
-        if (!m) continue;
-        var a = m[4] !== undefined ? Number(m[4]) : 1;
-        if (a <= 0) continue;
+        var parsed = parseHostColor(getComputedStyle(layers[i]).backgroundColor);
+        if (!parsed || parsed[3] <= 0) continue;
+        var a = parsed[3];
         acc = [
-          Number(m[1]) * a + acc[0] * (1 - a),
-          Number(m[2]) * a + acc[1] * (1 - a),
-          Number(m[3]) * a + acc[2] * (1 - a)
+          parsed[0] * a + acc[0] * (1 - a),
+          parsed[1] * a + acc[1] * (1 - a),
+          parsed[2] * a + acc[2] * (1 - a)
         ];
       }
       return luminance(acc) < 0.25;
     } catch (_) { return false; }
   }
 
+  var lastPalette = null;
+  function syncThemeTokens() {
+    var theme = CONFIG.widget_theme;
+    if (theme !== 'classic' && theme !== 'warm' && theme !== 'dark' && theme !== 'glass') theme = 'classic';
+    var compactMqMatch = compactQuery ? compactQuery.matches
+      : (typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 641px) and (min-height: 401px)').matches);
+    var compactGlassActive = theme === 'glass' && compactMqMatch
+      && overlay.classList.contains('quynt-overlay--compact')
+      && !overlay.classList.contains('quynt-overlay--docked');
+    var glassDark = compactGlassActive && isHostPageDark();
+    overlay.classList.toggle('quynt-theme-warm', theme === 'warm');
+    overlay.classList.toggle('quynt-theme-dark', theme === 'dark');
+    overlay.classList.toggle('quynt-theme-glass', theme === 'glass');
+    overlay.classList.toggle('quynt-theme-glass--dark', glassDark);
+
+    var useDarkAccent = theme === 'dark' || glassDark;
+    var darkAccentVal = lastPalette ? lastPalette.darkAccent : '#F2703A';
+    var darkOnMarkVal = lastPalette ? lastPalette.darkOnMark : '#000000';
+    if (useDarkAccent) {
+      overlay.style.setProperty('--quynt-brand-text', darkAccentVal);
+      overlay.style.setProperty('--quynt-accent-text', darkAccentVal);
+      overlay.style.setProperty('--quynt-brand-dark', darkAccentVal);
+      overlay.style.setProperty('--quynt-mark', darkAccentVal);
+      overlay.style.setProperty('--quynt-on-mark', darkOnMarkVal);
+    } else if (lastPalette) {
+      overlay.style.setProperty('--quynt-brand-text', lastPalette.text);
+      overlay.style.setProperty('--quynt-accent-text', lastPalette.text);
+      overlay.style.setProperty('--quynt-brand-dark', lastPalette.text);
+      overlay.style.setProperty('--quynt-mark', lastPalette.mark);
+      overlay.style.setProperty('--quynt-on-mark', lastPalette.onMark);
+    } else {
+      ['--quynt-brand-text', '--quynt-accent-text', '--quynt-brand-dark', '--quynt-mark', '--quynt-on-mark'].forEach(function (prop) {
+        overlay.style.removeProperty(prop);
+      });
+    }
+  }
+
+  var shippedConfig = null;
   function applyConfig(data) {
     if (!data) return;
     if (!shippedConfig) shippedConfig = JSON.parse(JSON.stringify(CONFIG));
@@ -11656,6 +11787,7 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
     var brand = CONFIG.brand_color;
     if (brand && String(brand).trim().toLowerCase() === SERVED_DEFAULT_BRAND) brand = null;
     var palette = brand ? brandPalette(brand) : null;
+    lastPalette = palette;
     // The launcher and nudge are siblings of the overlay, not inside it,
     // so setting this on the overlay alone left the most visible element
     // in the default colour. Every brand token is derived (D-124): the
@@ -11684,20 +11816,7 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
         else el.style.removeProperty(prop);
       });
     });
-
-    var theme = CONFIG.widget_theme;
-    if (theme !== 'classic' && theme !== 'warm' && theme !== 'dark' && theme !== 'glass') theme = 'classic';
-    var glassDark = theme === 'glass' && isHostPageDark();
-    overlay.classList.toggle('quynt-theme-warm', theme === 'warm');
-    overlay.classList.toggle('quynt-theme-dark', theme === 'dark');
-    overlay.classList.toggle('quynt-theme-glass', theme === 'glass');
-    overlay.classList.toggle('quynt-theme-glass--dark', glassDark);
-    var darkAccentVal = palette ? palette.darkAccent : '#F2703A';
-    if (theme === 'dark' || glassDark) {
-      overlay.style.setProperty('--quynt-brand-text', darkAccentVal);
-      overlay.style.setProperty('--quynt-accent-text', darkAccentVal);
-      overlay.style.setProperty('--quynt-brand-dark', darkAccentVal);
-    }
+    syncThemeTokens();
 
     // Mirrored to the left corner by the box-owned position: "bottom-left"
     // (desktop and phones) OR the control-plane-owned launcher_position:
@@ -14525,6 +14644,7 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
     var left = !panelDocked && (CONFIG.position === 'bottom-left' || CONFIG.launcher_position === 'left');
     overlay.classList.toggle('quynt-overlay--compact', compact);
     overlay.classList.toggle('quynt-overlay--left', compact ? compactOnLeft(left) : left);
+    syncThemeTokens();
     if (!isOpen) return;
     if (wasCard && !isModelessPanel()) {
       closeOverlay(false, true);
@@ -14572,6 +14692,7 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
    * entry; a card that becomes the full panel (a narrower window) adds none.
    */
   function applyPanelMode() {
+    syncThemeTokens();
     var modal = !isModelessPanel();
     overlay.setAttribute('aria-modal', modal ? 'true' : 'false');
     if (!isOpen) { panelModal = null; return; }
@@ -16283,6 +16404,7 @@ html body .quynt-overlay.quynt-theme-dark .quynt-products__addall:hover:not(:dis
     panelDocked = docked;
     overlay.classList.add('quynt-overlay--instant');
     overlay.classList.toggle('quynt-overlay--docked', docked);
+    syncThemeTokens();
     if (docked) {
       overlay.style.setProperty('--quynt-dock-w', dockSt.W + 'px');
       overlay.setAttribute('role', 'complementary');
